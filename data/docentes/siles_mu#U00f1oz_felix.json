@@ -1,0 +1,15 @@
+{
+  "nombre": "Siles Muñoz Felix",
+  "stats": {
+    "aprobados": 17,
+    "reprobados": 28,
+    "repechaje": 15
+  },
+  "estudiante": {
+    "nombre": "Azurduy Zambrana",
+    "carrera": "Ingeniería de Sistemas",
+    "telefono": "+591 62085392",
+    "foto": "azurduy.jpg",
+    "redes": {}
+  }
+}

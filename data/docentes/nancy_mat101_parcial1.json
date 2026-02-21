@@ -1,0 +1,118 @@
+{
+  "titulo": "Primer Parcial - Cálculo 1",
+  "materia": "MAT-101",
+  "docente": "Nancy",
+  "duracion": 90,
+  "preguntas": [
+    {
+      "id": 1,
+      "texto": "¿Cuál es la derivada de f(x) = 3x² + 2x - 5?",
+      "opciones": [
+        { "id": "a", "texto": "6x + 2" },
+        { "id": "b", "texto": "3x + 2" },
+        { "id": "c", "texto": "6x² + 2x" },
+        { "id": "d", "texto": "3x² + 2" }
+      ],
+      "respuestaCorrecta": "a"
+    },
+    {
+      "id": 2,
+      "texto": "¿Cuál es el límite de lim(x→2) (x² - 4)/(x - 2)?",
+      "opciones": [
+        { "id": "a", "texto": "2" },
+        { "id": "b", "texto": "4" },
+        { "id": "c", "texto": "0" },
+        { "id": "d", "texto": "Indefinido" }
+      ],
+      "respuestaCorrecta": "b"
+    },
+    {
+      "id": 3,
+      "texto": "¿Cuál es la integral de ∫ 2x dx?",
+      "opciones": [
+        { "id": "a", "texto": "x² + C" },
+        { "id": "b", "texto": "2x² + C" },
+        { "id": "c", "texto": "x²/2 + C" },
+        { "id": "d", "texto": "2x + C" }
+      ],
+      "respuestaCorrecta": "a"
+    },
+    {
+      "id": 4,
+      "texto": "Si f(x) = sin(x), ¿cuál es f'(x)?",
+      "opciones": [
+        { "id": "a", "texto": "-cos(x)" },
+        { "id": "b", "texto": "cos(x)" },
+        { "id": "c", "texto": "sin(x)" },
+        { "id": "d", "texto": "-sin(x)" }
+      ],
+      "respuestaCorrecta": "b"
+    },
+    {
+      "id": 5,
+      "texto": "¿Cuál es el resultado de lim(x→∞) (3x² + 2x)/(x² - 1)?",
+      "opciones": [
+        { "id": "a", "texto": "0" },
+        { "id": "b", "texto": "1" },
+        { "id": "c", "texto": "3" },
+        { "id": "d", "texto": "∞" }
+      ],
+      "respuestaCorrecta": "c"
+    },
+    {
+      "id": 6,
+      "texto": "¿Cuál es la derivada de f(x) = e^x?",
+      "opciones": [
+        { "id": "a", "texto": "e^x" },
+        { "id": "b", "texto": "x·e^(x-1)" },
+        { "id": "c", "texto": "ln(x)" },
+        { "id": "d", "texto": "1/x" }
+      ],
+      "respuestaCorrecta": "a"
+    },
+    {
+      "id": 7,
+      "texto": "¿Cuál es la regla de la cadena para derivadas?",
+      "opciones": [
+        { "id": "a", "texto": "d/dx[f(g(x))] = f'(x) · g'(x)" },
+        { "id": "b", "texto": "d/dx[f(g(x))] = f'(g(x)) · g'(x)" },
+        { "id": "c", "texto": "d/dx[f(g(x))] = f(x) · g(x)" },
+        { "id": "d", "texto": "d/dx[f(g(x))] = f'(x) + g'(x)" }
+      ],
+      "respuestaCorrecta": "b"
+    },
+    {
+      "id": 8,
+      "texto": "¿En qué punto la función f(x) = x² - 4x + 3 tiene un mínimo?",
+      "opciones": [
+        { "id": "a", "texto": "x = 1" },
+        { "id": "b", "texto": "x = 2" },
+        { "id": "c", "texto": "x = 3" },
+        { "id": "d", "texto": "x = 4" }
+      ],
+      "respuestaCorrecta": "b"
+    },
+    {
+      "id": 9,
+      "texto": "¿Cuál es el valor de ∫₀¹ x dx?",
+      "opciones": [
+        { "id": "a", "texto": "1/4" },
+        { "id": "b", "texto": "1/2" },
+        { "id": "c", "texto": "1" },
+        { "id": "d", "texto": "2" }
+      ],
+      "respuestaCorrecta": "b"
+    },
+    {
+      "id": 10,
+      "texto": "¿Cuál es la derivada de f(x) = ln(x)?",
+      "opciones": [
+        { "id": "a", "texto": "1/x" },
+        { "id": "b", "texto": "x" },
+        { "id": "c", "texto": "e^x" },
+        { "id": "d", "texto": "ln(x)/x" }
+      ],
+      "respuestaCorrecta": "a"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "nombre": "Hinojosa",
+  "stats": {
+    "aprobados": 21,
+    "reprobados": 17,
+    "repechaje": 9
+  },
+  "estudiante": {
+    "nombre": "Sandia",
+    "carrera": "Colaborador Semillero Académico",
+    "telefono": "+591 75079244",
+    "foto": "sandia.jpg",
+    "redes": {
+      "facebook": "https://facebook.com/semilleroacademico",
+      "instagram": "https://instagram.com/semilleroacademico",
+      "whatsapp": "https://wa.me/59175079244",
+      "email": "mailto:semillero@gmail.com"
+    }
+  }
+}

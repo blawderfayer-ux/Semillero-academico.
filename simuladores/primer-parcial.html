@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador · Primer Parcial · Arquitectura de Computadoras</title>
+    <!-- MathJax config MUST be before the script loads -->
+    <script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['\(', '\)']],
+            displayMath: [['\[', '\]']],
+            packages: {'[+]': ['ams']}
+        },
+        options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+/* ══════════════════════════════════════════════════════════════════
+   SIMULADOR DE EXAMEN — DISEÑO UNIVERSITARIO PROFESIONAL
+   Universidad Autónoma Gabriel René Moreno · FICCT
+   ══════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+    --white:        #FFFFFF;
+    --cream:        #FAFAF8;
+    --gray-light:   #F3F4F6;
+    --gray-border:  #E5E7EB;
+    --gray-mid:     #9CA3AF;
+    --text-main:    #111827;
+    --text-secondary: #374151;
+    --text-muted:   #6B7280;
+    --blue:         #1F3A5F;
+    --blue-mid:     #2C4F7C;
+    --blue-light:   #EFF4FB;
+    --green:        #15803D;
+    --green-light:  #DCFCE7;
+    --red:          #B91C1C;
+    --red-light:    #FEE2E2;
+    --yellow:       #92400E;
+    --yellow-light: #FEF3C7;
+    --shadow-sm:    0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow:       0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg:    0 10px 30px rgba(0,0,0,0.10);
+    --r:            12px;
+    --r-sm:         8px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text-main);
+    background: var(--cream);
+    min-height: 100vh;
+}
+
+/* ── BARRA INSTITUCIONAL SUPERIOR ──────────────────────────────── */
+.inst-bar {
+    background: var(--blue);
+    padding: 0 24px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.inst-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.9);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.inst-bar-left i { color: rgba(255,255,255,0.6); }
+.inst-bar-right { display: flex; align-items: center; gap: 10px; }
+
+.inst-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.9);
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+}
+
+/* ── HEADER EXAMEN ─────────────────────────────────────────────── */
+.exam-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-border);
+    padding: 24px 32px 0;
+}
+
+.exam-header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.exam-institution {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.exam-logo-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.exam-inst-text .exam-univ {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.exam-inst-text .exam-faculty {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.exam-title-row {
+    border-top: 2px solid var(--blue);
+    padding: 16px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.exam-title-block {}
+
+.exam-subject {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.exam-parcial-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.exam-meta-grid {
+    display: flex;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.exam-meta-item {
+    text-align: center;
+}
+
+.exam-meta-val {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1;
+}
+
+.exam-meta-lbl {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* ── BARRA DE PROGRESO + CONTROLES ─────────────────────────────── */
+.exam-toolbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-border);
+    padding: 12px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.exam-toolbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1.5px solid transparent;
+    border-radius: var(--r-sm);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.btn i { font-size: 12px; }
+
+.btn-primary  { background: var(--blue); color: white; border-color: var(--blue); }
+.btn-primary:hover  { background: var(--blue-mid); }
+
+.btn-success  { background: #15803D; color: white; border-color: #15803D; }
+.btn-success:hover  { background: #166534; }
+
+.btn-warning  { background: transparent; color: #92400E; border-color: #D97706; }
+.btn-warning:hover  { background: var(--yellow-light); }
+
+.btn-danger   { background: transparent; color: var(--red); border-color: var(--red); }
+.btn-danger:hover   { background: var(--red-light); }
+
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── TIMER ─────────────────────────────────────────────────────── */
+.timer-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gray-light);
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--r-sm);
+    padding: 6px 14px;
+}
+
+.timer-wrap i { color: var(--text-muted); font-size: 14px; }
+
+.timer {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--blue);
+    letter-spacing: 1.5px;
+    min-width: 70px;
+}
+
+.timer.warning { color: #92400E; }
+.timer.danger  { color: var(--red); animation: blink 1s infinite; }
+
+@keyframes blink { 50% { opacity: 0.5; } }
+
+/* ── ÁREA PRINCIPAL ────────────────────────────────────────────── */
+.exam-body {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+}
+
+/* Stats compactas */
+.exam-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--r);
+    padding: 14px 16px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-value {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+}
+
+.stat-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ── LOADING ───────────────────────────────────────────────────── */
+.loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+}
+
+/* ── PREGUNTA CARD ─────────────────────────────────────────────── */
+.preguntas-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.pregunta-card {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.25s;
+}
+
+.pregunta-card.bloom {
+    border-color: #15803D;
+    box-shadow: 0 0 0 3px rgba(21,128,61,0.15), var(--shadow);
+}
+
+.pregunta-card.shake {
+    border-color: var(--red);
+    animation: cardShake 0.4s ease;
+}
+
+@keyframes cardShake {
+    0%,100% { transform: translateX(0); }
+    20%      { transform: translateX(-8px); }
+    60%      { transform: translateX(8px); }
+}
+
+/* ── CABECERA DE PREGUNTA ──────────────────────────────────────── */
+.pregunta-header {
+    background: var(--blue);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.pregunta-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pregunta-numero {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: white;
+    background: rgba(255,255,255,0.15);
+    padding: 3px 12px;
+    border-radius: 20px;
+}
+
+.pregunta-origen {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.pregunta-tipo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.12);
+    padding: 2px 9px;
+    border-radius: 20px;
+}
+
+.badge-easy {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: #DCFCE7;
+    background: rgba(21,128,61,0.3);
+    padding: 2px 9px;
+    border-radius: 20px;
+}
+
+.badge-hard {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: #FEE2E2;
+    background: rgba(185,28,28,0.3);
+    padding: 2px 9px;
+    border-radius: 20px;
+}
+
+/* ── CUERPO DE PREGUNTA ────────────────────────────────────────── */
+.pregunta-contenido {
+    padding: 24px 28px 20px;
+}
+
+.pregunta-enunciado {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    color: var(--text-main);
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.latex-container {
+    background: var(--cream);
+    border: 1px solid var(--gray-border);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    font-size: 17px;
+    color: var(--blue);
+    overflow-x: auto;
+}
+
+/* ── OPCIONES ──────────────────────────────────────────────────── */
+.opciones-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.opcion-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--white);
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    transition: border-color 0.18s, background 0.18s;
+    font-family: 'Source Serif 4', Georgia, serif;
+}
+
+.opcion-btn:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: var(--blue-light);
+}
+
+.opcion-btn:disabled { cursor: default; }
+
+.opcion-letra {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gray-light);
+    border: 1.5px solid var(--gray-border);
+    color: var(--blue);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.18s;
+}
+
+.opcion-texto {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    flex: 1;
+    white-space: normal !important;
+    word-spacing: normal !important;
+}
+
+/* Estados seleccionado */
+.opcion-btn.selected {
+    border-color: var(--blue);
+    background: var(--blue-light);
+}
+.opcion-btn.selected .opcion-letra {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+}
+
+/* Estado correcto */
+.opcion-btn.correcto {
+    border-color: #15803D;
+    background: var(--green-light);
+}
+.opcion-btn.correcto .opcion-letra {
+    background: #15803D;
+    border-color: #15803D;
+    color: white;
+}
+.opcion-btn.correcto .opcion-texto { color: #14532D; font-weight: 500; }
+
+/* Estado incorrecto */
+.opcion-btn.incorrecto {
+    border-color: var(--red);
+    background: var(--red-light);
+}
+.opcion-btn.incorrecto .opcion-letra {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+}
+.opcion-btn.incorrecto .opcion-texto { color: #7F1D1D; }
+
+/* ── FEEDBACK ──────────────────────────────────────────────────── */
+.feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: var(--r-sm);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.feedback.show { display: block; }
+
+.feedback h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.feedback.correct {
+    background: var(--green-light);
+    border: 1px solid #86EFAC;
+    color: #14532D;
+}
+
+.feedback.correct h4 { color: #15803D; }
+
+.feedback.incorrect {
+    background: var(--red-light);
+    border: 1px solid #FCA5A5;
+    color: #7F1D1D;
+}
+
+.feedback.incorrect h4 { color: var(--red); }
+
+/* ── ANIMACIÓN NATURALEZA (mantener pero sutil) ─────────────────── */
+.nature-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 1rem;
+    opacity: 0;
+    animation: floatUp 5s ease-in forwards;
+}
+
+@keyframes floatUp {
+    0%   { opacity:0;   transform: translateY(0) scale(0.5); }
+    15%  { opacity:0.6; }
+    80%  { opacity:0.3; }
+    100% { opacity:0;   transform: translateY(-140px) scale(1.1); }
+}
+
+/* ── FOOTER DEL EXAMEN ─────────────────────────────────────────── */
+.exam-footer {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.exam-footer-note {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ── MODAL RESULTADOS ──────────────────────────────────────────── */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17,24,39,0.5);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+    text-align: center;
+}
+
+.modal-resultado-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.modal-titulo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 6px;
+}
+
+.modal-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; font-family: 'Poppins', sans-serif; }
+
+/* Score ring */
+.score-circle-wrap { display: flex; justify-content: center; margin-bottom: 28px; }
+
+.score-circle { position: relative; width: 150px; height: 150px; }
+.score-circle svg { transform: rotate(-90deg); }
+.sc-bg   { fill: none; stroke: var(--gray-border); stroke-width: 9; }
+.sc-fill { fill: none; stroke: var(--blue); stroke-width: 9; stroke-linecap: round;
+           stroke-dasharray: 376; stroke-dashoffset: 376;
+           transition: stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1); }
+.sc-fill.good { stroke: #15803D; }
+.sc-fill.bad  { stroke: var(--red); }
+.sc-fill.mid  { stroke: #D97706; }
+
+.score-text-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-big {
+    font-family: 'Poppins', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+}
+
+.score-big.good { color: #15803D; }
+.score-big.bad  { color: var(--red); }
+.score-big.mid  { color: #D97706; }
+
+.score-lbl { font-family: 'Poppins', sans-serif; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+/* Stats modal */
+.modal-stats {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.modal-stat {
+    background: var(--gray-light);
+    border-radius: var(--r-sm);
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 90px;
+    border: 1px solid var(--gray-border);
+}
+
+.modal-stat .ms-val {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+}
+
+.modal-stat .ms-lbl {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.modal-stat.good .ms-val { color: #15803D; }
+.modal-stat.bad  .ms-val { color: var(--red); }
+
+/* Mensaje calificación */
+.modal-msg {
+    background: var(--gray-light);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--r-sm);
+    padding: 14px 18px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: var(--text-main);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.modal-acciones {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ── MATHJAX ───────────────────────────────────────────────────── */
+.MJX-TEX { color: var(--text-main) !important; }
+.MathJax { font-size: 1.05em !important; }
+
+/* ── RESPONSIVE ────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .inst-bar-left span { display: none; }
+    .exam-header  { padding: 16px 16px 0; }
+    .exam-toolbar { padding: 10px 16px; }
+    .exam-body    { padding: 20px 14px 40px; }
+    .exam-stats   { grid-template-columns: repeat(2,1fr); }
+    .exam-title-row { flex-direction: column; }
+    .exam-meta-grid { justify-content: flex-start; }
+    .pregunta-contenido { padding: 18px 16px 14px; }
+    .pregunta-header { flex-wrap: wrap; gap: 6px; }
+    .pregunta-meta   { flex-wrap: wrap; gap: 6px; }
+    .modal-box { padding: 28px 20px; }
+    .modal-stats { flex-wrap: wrap; justify-content: center; }
+    .modal-acciones { flex-direction: column; }
+    .exam-footer { padding: 0 16px 32px; flex-direction: column; align-items: flex-start; }
+    .timer-wrap { flex-grow: 1; justify-content: center; }
+    .btn-group { justify-content: flex-start; }
+    .exam-toolbar-inner { gap: 10px; }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Barra institucional -->
+    <div class="inst-bar">
+        <div class="inst-bar-left">
+            <i class="fas fa-university"></i>
+            <span>Universidad Autónoma Gabriel René Moreno · FICCT</span>
+        </div>
+        <div class="inst-bar-right">
+            <span class="inst-badge">Semillero Académico</span>
+        </div>
+    </div>
+
+    <!-- Cabecera del examen -->
+    <div class="exam-header">
+        <div class="exam-header-inner">
+            <div class="exam-institution">
+                <div class="exam-logo-circle">SA</div>
+                <div class="exam-inst-text">
+                    <div class="exam-univ">Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones</div>
+                    <div class="exam-faculty">Arquitectura de Computadoras · Ing. Hinojosa</div>
+                </div>
+            </div>
+            <div class="exam-title-row">
+                <div class="exam-title-block">
+                    <div class="exam-subject">Simulador · Primer Parcial</div>
+                    <div class="exam-parcial-label">
+                        <i class="fas fa-layer-group"></i>
+                        Arquitectura de Computadoras · Primer Parcial
+                    </div>
+                </div>
+                <div class="exam-meta-grid">
+                    <div class="exam-meta-item">
+                        <div class="exam-meta-val" id="totalPreguntas">0</div>
+                        <div class="exam-meta-lbl">Preguntas</div>
+                    </div>
+                    <div class="exam-meta-item">
+                        <div class="exam-meta-val" id="porcentaje">0%</div>
+                        <div class="exam-meta-lbl">Puntaje</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de herramientas pegajosa -->
+    <div class="exam-toolbar">
+        <div class="exam-toolbar-inner">
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="nuevoExamen()">
+                    <i class="fas fa-dice"></i> Nuevo Examen
+                </button>
+                <button class="btn btn-success" onclick="mostrarRespuestas()">
+                    <i class="fas fa-eye"></i> Ver Correctas
+                </button>
+                <button class="btn btn-warning" onclick="ocultarRespuestas()">
+                    <i class="fas fa-eye-slash"></i> Ocultar
+                </button>
+                <button class="btn btn-danger" id="btnFinalizar" onclick="finalizarExamen()">
+                    <i class="fas fa-flag-checkered"></i> Finalizar
+                </button>
+            </div>
+            <div class="timer-wrap">
+                <i class="fas fa-clock"></i>
+                <div class="timer" id="timer">30:00</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cuerpo del examen -->
+    <div class="exam-body">
+        <div class="exam-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="respondidas">0</div>
+                <div class="stat-label">Respondidas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="correctas" style="color:#15803D">0</div>
+                <div class="stat-label">Correctas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="incorrectas" style="color:#B91C1C">0</div>
+                <div class="stat-label">Incorrectas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sinResponder">0</div>
+                <div class="stat-label">Sin Resp.</div>
+            </div>
+        </div>
+
+        <div class="preguntas-grid" id="preguntasGrid">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                Preparando el examen...
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="exam-footer">
+        <div class="exam-footer-note">
+            <i class="fas fa-info-circle"></i>
+            Semillero Académico · Material de estudio para estudiantes de FICCT
+        </div>
+        <div class="btn-group">
+            <a href="../index.html" class="btn btn-warning">
+                <i class="fas fa-arrow-left"></i> Volver al Portal
+            </a>
+        </div>
+    </div>
+
+    <script>
+    
+    const bancoPreguntas = [
+        { origen:'Parcial I', numero:1, tipo:'Minimización', dificultad:'hard',
+          enunciado:'Minimizar la función:',
+          formula:'f(x,y,z,w) = \Sigma(0,5,6,7,10,11,14) + \Sigma(8,13,15)',
+          opciones:[
+            {texto:"f = x\'z + yzw\' + xzw", correcto:true, explicacion:"Correcto. Grupos: x'z (5,7,13,15), yzw' (6,7,14), xzw (10,11,14)"},
+            {texto:"f = x\'y + zw\' + xz", correcto:false, explicacion:'Incorrecto. No cubre todos los mintérminos.'},
+            {texto:"f = xz + y\'w + x\'y", correcto:false, explicacion:'Incorrecto. La agrupación no es óptima.'}
+          ]
+        },
+        { origen:'Parcial I', numero:2, tipo:'Comparador', dificultad:'hard',
+          enunciado:'De un tren de pulsos de 4 variables ABCD, generar una función que sea 1 cuando CD ≥ AB:',
+          formula:'F(A,B,C,D)',
+          opciones:[
+            {texto:'F = (C \land \lnot A) + ((C \leftrightarrow A) \land (D \lor \lnot B))', correcto:true, explicacion:'Correcto. Comparador completo de 2 bits.'},
+            {texto:'F = (C \lor A) \land (D \lor B)', correcto:false, explicacion:'Incorrecto. No implementa la comparación.'},
+            {texto:'F = (C \oplus A) \land (D \oplus B)', correcto:false, explicacion:'Incorrecto. XOR no sirve para comparar magnitudes.'}
+          ]
+        },
+        { origen:'Parcial I', numero:3, tipo:'Simplificación', dificultad:'hard',
+          enunciado:'Según álgebra de Boole minimizar la función, encuentre los Minterminos y Maxterminos:',
+          formula:'f(x,y,z,w) = z((\overline{y} + z)(\overline{x} + \overline{w})) + xwz + z\overline{w}',
+          opciones:[
+            {texto:'f = z', correcto:true, explicacion:'Correcto. Todo se simplifica a z. Mintérminos: Σ(2,3,6,7,10,11,14,15)'},
+            {texto:'f = x + y + z', correcto:false, explicacion:'Incorrecto. No es la expresión mínima.'},
+            {texto:'f = z(\overline{x} + w)', correcto:false, explicacion:'Incorrecto. Se puede simplificar más.'}
+          ]
+        },
+        { origen:'Parcial II', numero:1, tipo:'Minimización', dificultad:'hard',
+          enunciado:'Minimizar la función según MCluskey y Karnaugh comparar las respuestas:',
+          formula:'f(a,b,c,d) = \Sigma(0,1,3,4,7,8,11,12,14) + \Sigma(13,15)',
+          opciones:[
+            {texto:'f = \overline{c}\overline{d} + b c + \overline{a} c \overline{d}', correcto:true, explicacion:'Correcto. Usando los términos indiferentes 13 y 15.'},
+            {texto:'f = a b + c d + \overline{a}\overline{b}', correcto:false, explicacion:'Incorrecto. No aprovecha los indiferentes.'},
+            {texto:'f = \overline{a} b + c \overline{d} + a c', correcto:false, explicacion:'Incorrecto. Faltan términos.'}
+          ]
+        },
+        { origen:'Parcial II', numero:2, tipo:'Formas Canónicas', dificultad:'hard',
+          enunciado:'Representar la función en sus dos modelos canónicos. Minimizar y dibujar el circuito:',
+          formula:'f(a,b,c,d) = \overline{ab}(\overline{c}+\overline{ad}) + \overline{a}(\overline{bd}+d)',
+          opciones:[
+            {texto:'f = \overline{a} + \overline{b}\overline{c} + \overline{b}\overline{d}', correcto:true, explicacion:'Correcto. Usando absorción y distributiva.'},
+            {texto:'f = \overline{a} + \overline{b}c + \overline{a}d', correcto:false, explicacion:'Incorrecto. Los términos no son correctos.'},
+            {texto:'f = \overline{a}\overline{b} + \overline{c}\overline{d}', correcto:false, explicacion:'Incorrecto. Falta simplificar.'}
+          ]
+        },
+        { origen:'Parcial II', numero:3, tipo:'Detector', dificultad:'easy',
+          enunciado:'Diseñar un sistema combinacional de 4 entradas para detectar Múltiplos de 2 o 4:',
+          formula:'F(d_3,d_2,d_1,d_0)',
+          opciones:[
+            {texto:'F = \overline{d_0}', correcto:true, explicacion:'Correcto. Múltiplos de 2 o 4 = números pares.'},
+            {texto:'F = d_0', correcto:false, explicacion:'Incorrecto. Eso detecta números impares.'},
+            {texto:'F = d_0 \land d_1', correcto:false, explicacion:'Incorrecto. No detecta todos los pares.'}
+          ]
+        },
+        { origen:'Parcial III', numero:1, tipo:'Minimización', dificultad:'hard',
+          enunciado:'Minimizar la función según MCluskey y Karnaugh:',
+          formula:'f(a,b,c,d) = \Sigma(0,1,3,4,7,8,10,12,14) + \Sigma(11,15)',
+          opciones:[
+            {texto:'f = a c \overline{d} + \overline{a} b c + \overline{a}\overline{b}\overline{c}', correcto:true, explicacion:'Correcto. Usando los indiferentes 11 y 15.'},
+            {texto:'f = a b + c d + \overline{a}\overline{b}', correcto:false, explicacion:'Incorrecto. No cubre todos los términos.'},
+            {texto:'f = \overline{c} d + a b + \overline{a}c', correcto:false, explicacion:'Incorrecto. Agrupación no óptima.'}
+          ]
+        },
+        { origen:'Parcial III', numero:3, tipo:'Detector', dificultad:'easy',
+          enunciado:'Diseñar un sistema de 5 entradas para detectar Múltiplos de 2 o 3:',
+          formula:'F(e,d,c,b,a) \text{ con 5 bits}',
+          opciones:[
+            {texto:'F = \overline{a} + (\text{múltiplos de 3})', correcto:true, explicacion:'Correcto. Se necesita tabla de verdad para múltiplos de 3.'},
+            {texto:'F = \overline{a}', correcto:false, explicacion:'Incorrecto. Solo detecta pares, no múltiplos de 3.'},
+            {texto:'F = a \land b \land c', correcto:false, explicacion:'Incorrecto. No tiene relación.'}
+          ]
+        },
+        { origen:'Parcial IV', numero:1, tipo:'Minimización', dificultad:'hard',
+          enunciado:'Función Mínima con Álgebra de Boole y Karnaugh:',
+          formula:'f(x,y,z,w) = \Sigma(2,3,5,7,8,10,11,13)',
+          opciones:[
+            {texto:'f = x\overline{y} + yz + \overline{x}zw', correcto:true, explicacion:'Correcto. Agrupaciones del mapa de Karnaugh.'},
+            {texto:'f = xy + zw + xz', correcto:false, explicacion:'Incorrecto.'},
+            {texto:'f = \overline{x}y + z\overline{w} + xz', correcto:false, explicacion:'Incorrecto.'}
+          ]
+        },
+        { origen:'Parcial IV', numero:2, tipo:'Indiferencia', dificultad:'hard',
+          enunciado:'Minimizar la función con términos de indiferencia:',
+          formula:'f(x,y,z,w) = \Sigma(2,3,5,7,8,10,11,13) + \emptyset(12,14,15)',
+          opciones:[
+            {texto:'f = x\overline{y} + yz + \overline{x}z', correcto:true, explicacion:'Correcto. Usando indiferentes para simplificar.'},
+            {texto:'f = x\overline{y} + yz + \overline{x}zw', correcto:false, explicacion:'Se puede simplificar más con indiferentes.'},
+            {texto:'f = xy + zw + xz', correcto:false, explicacion:'Incorrecto.'}
+          ]
+        },
+        { origen:'Parcial V', numero:1, tipo:'Minimización', dificultad:'easy',
+          enunciado:'Minimizar usando Karnaugh y M.Cluskey:',
+          formula:'F = \Sigma(0,1,3,5,6,7,9,10,11,13) + \emptyset(2,12,14)',
+          opciones:[
+            {texto:'F = 1', correcto:true, explicacion:'Correcto. Todos los términos son 1 o indiferentes.'},
+            {texto:'F = \overline{a} + b + c', correcto:false, explicacion:'Incorrecto.'},
+            {texto:'F = a + b + c + d', correcto:false, explicacion:'Incorrecto.'}
+          ]
+        },
+        { origen:'Parcial V', numero:2, tipo:'Detector', dificultad:'easy',
+          enunciado:'Detectar dos 0 seguidos en tren de 4 bits:',
+          formula:'F(b_3,b_2,b_1,b_0)',
+          opciones:[
+            {texto:'F = (\overline{b_0}\overline{b_1}) + (\overline{b_1}\overline{b_2}) + (\overline{b_2}\overline{b_3})', correcto:true, explicacion:'Correcto. Detecta cualquier par de ceros consecutivos.'},
+            {texto:'F = \overline{b_0} + \overline{b_1} + \overline{b_2} + \overline{b_3}', correcto:false, explicacion:'Detecta cualquier cero, no necesariamente seguidos.'},
+            {texto:'F = \overline{b_0}\overline{b_1}\overline{b_2}\overline{b_3}', correcto:false, explicacion:'Solo cuando todos son cero.'}
+          ]
+        },
+        { origen:'Parcial V', numero:3, tipo:'Formas Canónicas', dificultad:'hard',
+          enunciado:'Representar en formas canónicas, minimizar y dibujar circuito:',
+          formula:'f(a,b,c,d) = \overline{cd}(\overline{a+b}) + a[\overline{b\overline{c}}] + (c+d)',
+          opciones:[
+            {texto:'f = \overline{a}\overline{b}\overline{c}\overline{d} + a\overline{b} + c + d', correcto:true, explicacion:'Correcto. Simplificación obtenida.'},
+            {texto:'f = a + b + c + d', correcto:false, explicacion:'Demasiado simplificado.'},
+            {texto:'f = \overline{a}\overline{b}\overline{c}\overline{d} + a + c + d', correcto:false, explicacion:'Falta término.'}
+          ]
+        },
+        { origen:'Parcial VI', numero:2, tipo:'Detector', dificultad:'easy',
+          enunciado:'Detectar transición 1→0 en tren de pulsos de 4 bits:',
+          formula:'F(b_3,b_2,b_1,b_0)',
+          opciones:[
+            {texto:'F = (b_0 \land \overline{b_1}) + (b_1 \land \overline{b_2}) + (b_2 \land \overline{b_3})', correcto:true, explicacion:'Correcto. Detecta transición 1→0.'},
+            {texto:'F = (\overline{b_0} \land b_1) + (\overline{b_1} \land b_2) + (\overline{b_2} \land b_3)', correcto:false, explicacion:'Eso detecta transición 0→1.'},
+            {texto:'F = b_0 + b_1 + b_2 + b_3', correcto:false, explicacion:'Detecta cualquier 1.'}
+          ]
+        },
+        { origen:'Parcial VI', numero:3, tipo:'Formas Canónicas', dificultad:'hard',
+          enunciado:'Representar en formas canónicas, minimizar y dibujar circuito:',
+          formula:'f(a,b,c,d) = \overline{cd}(\overline{a+b}) + a[\overline{b\overline{c}}] + (\overline{c}+d)',
+          opciones:[
+            {texto:'f = 1', correcto:true, explicacion:'Correcto. Después de simplificar, la función es siempre 1.'},
+            {texto:'f = \overline{a} + b + c', correcto:false, explicacion:'Incorrecto.'},
+            {texto:'f = a + \overline{b} + \overline{c}', correcto:false, explicacion:'Incorrecto.'}
+          ]
+        }
+    ];
+
+
+    // ── NATURE ANIMATION ──────────────────────────
+    const NATURE_SYMBOLS = ['🌿','🍃','🌱','🌾','🍀','🌺','🌸','🍂','🌻','🌼','🍁','✨'];
+
+    function spawnNatureParticles(anchorEl) {
+        const rect = anchorEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top  + rect.height / 2;
+        const count = 5;
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement('div');
+            p.className = 'nature-particle';
+            p.textContent = NATURE_SYMBOLS[Math.floor(Math.random() * NATURE_SYMBOLS.length)];
+            const spread = 60;
+            const x = cx + (Math.random() - 0.5) * spread;
+            const y = cy + (Math.random() - 0.5) * 20;
+            p.style.left = x + 'px';
+            p.style.top  = y + 'px';
+            p.style.animationDelay = (i * 0.08) + 's';
+            document.body.appendChild(p);
+            p.addEventListener('animationend', () => p.remove());
+        }
+    }
+
+    // ── STATE ─────────────────────────────────────
+    let examenActual = { preguntas:[], respuestas:[], finalizado:false };
+    let tiempoRestante = 1800;
+    let timerInterval;
+
+    // ── HELPERS ──────────────────────────────────
+    function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    // FUNCIÓN MEJORADA PARA FORMATEAR TEXTO CON LATEX
+    // Preserva espacios y solo renderiza fórmulas matemáticas
+    // ══════════════════════════════════════════════════════════════
+    function formatearTextoOpcion(texto) {
+        if (!texto || typeof texto !== 'string') return texto || '';
+        let textoLimpio = texto.trim();
+        const tieneComandosLatex = /\\(overline|underline|land|lor|lnot|oplus|leftrightarrow|Sigma|text|frac|sqrt|sum|prod|int)/i.test(textoLimpio);
+        const esTextoNormal = /^[A-Za-záéíóúüñÁÉÍÓÚÜÑ\s,.\-:;()0-9]+$/.test(textoLimpio) && !tieneComandosLatex;
+        if (esTextoNormal) return textoLimpio;
+        if (tieneComandosLatex) return `\\(${textoLimpio}\\)`;
+        return textoLimpio;
+    }
+
+    function seleccionar4() {
+        const faciles   = shuffle(bancoPreguntas.filter(p => p.dificultad === 'easy'));
+        const dificiles = shuffle(bancoPreguntas.filter(p => p.dificultad === 'hard'));
+        const easy2  = faciles.slice(0, 2);
+        const hard2  = dificiles.slice(0, 2);
+        return shuffle([...easy2, ...hard2]);
+    }
+
+    // ── NUEVO EXAMEN ──────────────────────────────
+    function nuevoExamen() {
+        examenActual.finalizado = false;
+        tiempoRestante = 1800;
+        actualizarTimerDisplay();
+        if (timerInterval) clearInterval(timerInterval);
+        iniciarTimer();
+        document.getElementById('btnFinalizar').disabled = false;
+
+        examenActual.preguntas  = seleccionar4().map(p => ({ ...p, seleccion:null }));
+        examenActual.respuestas = new Array(4).fill(null);
+        renderizarExamen();
+        actualizarStats();
+        window.scrollTo({ top:0, behavior:'smooth' });
+    }
+
+    // ── RENDER ────────────────────────────────────
+    function renderizarExamen() {
+        const grid = document.getElementById('preguntasGrid');
+        if (!examenActual.preguntas.length) {
+            grid.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>';
+            return;
+        }
+        let html = '';
+        const letras = ['A','B','C'];
+        const fin = examenActual.finalizado;
+
+        examenActual.preguntas.forEach((pregunta, idx) => {
+            const badgeHtml = pregunta.dificultad === 'easy'
+                ? '<span class="badge-easy">🌱 Fácil</span>'
+                : '<span class="badge-hard">🔥 Difícil</span>';
+
+            let opcionesHTML = '';
+            pregunta.opciones.forEach((opcion, i) => {
+                const sel = examenActual.respuestas[idx] === i;
+                let cls = 'opcion-btn';
+                if (fin) {
+                    if (opcion.correcto) cls += ' correcto';
+                    else if (sel) cls += ' incorrecto';
+                } else if (sel) cls += ' selected';
+
+                opcionesHTML += `
+                    <button class="${cls}" onclick="seleccionarOpcion(${idx},${i},event)"
+                            ${fin ? 'disabled' : ''}>
+                        <span class="opcion-letra">${letras[i]}</span>
+                        <span class="opcion-texto">${formatearTextoOpcion(opcion.texto)}</span>
+                    </button>`;
+            });
+
+            const resp  = examenActual.respuestas[idx];
+            const fbCls = resp !== null ? (pregunta.opciones[resp].correcto ? 'correct' : 'incorrect') : '';
+            const fbShow= resp !== null ? 'show' : '';
+
+            html += `
+                <div class="pregunta-card" id="card-${idx}">
+                    <div class="pregunta-header">
+                        <div class="pregunta-meta">
+                            <span class="pregunta-origen">${pregunta.origen}</span>
+                            <span class="pregunta-numero">${idx+1}</span>
+                            <span class="pregunta-tipo">${pregunta.tipo}</span>
+                            ${badgeHtml}
+                        </div>
+                    </div>
+                    <div class="pregunta-contenido">
+                        <div class="pregunta-enunciado">${pregunta.enunciado}</div>
+                        <div class="latex-container">\(${pregunta.formula}\)</div>
+                        <div class="opciones-grid">${opcionesHTML}</div>
+                        <div class="feedback ${fbShow} ${fbCls}" id="feedback-${idx}">
+                            ${resp !== null ? `
+                                <h4><i class="fas fa-${pregunta.opciones[resp].correcto ? 'check-circle':'times-circle'}"></i>
+                                ${pregunta.opciones[resp].correcto ? '¡Correcto!':'Incorrecto'}</h4>
+                                <p>${pregunta.opciones[resp].explicacion}</p>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+        });
+
+        grid.innerHTML = html;
+        document.getElementById('totalPreguntas').textContent = examenActual.preguntas.length;
+        actualizarStats();
+        if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise()
+                .catch(e => console.error('MathJax error:', e));
+        }
+    }
+
+    // ── SELECT OPTION ─────────────────────────────
+    function seleccionarOpcion(idx, optIdx, event) {
+        if (examenActual.finalizado) return;
+        examenActual.respuestas[idx] = optIdx;
+        examenActual.preguntas[idx].seleccion = optIdx;
+
+        const isCorrect = examenActual.preguntas[idx].opciones[optIdx].correcto;
+        const card = document.getElementById('card-' + idx);
+
+        // Trigger nature animation
+        if (event && event.currentTarget) {
+            spawnNatureParticles(event.currentTarget);
+        }
+
+        // Card bloom (correct) or shake (wrong)
+        if (card) {
+            card.classList.remove('bloom','shake');
+            void card.offsetWidth; // reflow
+            card.classList.add(isCorrect ? 'bloom' : 'shake');
+            card.addEventListener('animationend', () => {
+                card.classList.remove('bloom','shake');
+            }, { once:true });
+        }
+
+        renderizarExamen();
+        actualizarStats();
+    }
+
+    // ── SHOW/HIDE ANSWERS ────────────────────────
+    function mostrarRespuestas() {
+        examenActual.preguntas.forEach((p, idx) => {
+            examenActual.respuestas[idx] = p.opciones.findIndex(o => o.correcto);
+        });
+        renderizarExamen(); actualizarStats();
+    }
+    function ocultarRespuestas() {
+        examenActual.respuestas = new Array(examenActual.preguntas.length).fill(null);
+        renderizarExamen(); actualizarStats();
+    }
+
+    // ── FINALIZE ─────────────────────────────────
+    function finalizarExamen() {
+        examenActual.finalizado = true;
+        if (timerInterval) clearInterval(timerInterval);
+        renderizarExamen(); actualizarStats();
+
+        const correctas  = contarCorrectas();
+        const total      = examenActual.preguntas.length;
+        const porcentaje = (correctas / total) * 100;
+
+        const div = document.createElement('div');
+        div.className = 'resultado-final';
+        div.innerHTML = `
+            <h2><i class="fas fa-flag-checkered"></i> Examen Finalizado</h2>
+            <div class="nota">${porcentaje.toFixed(0)}%</div>
+            <p style="font-size:1.15rem;margin-bottom:0.4rem;">${correctas} de ${total} respuestas correctas</p>
+            <p style="font-size:1rem;opacity:0.9;">${obtenerMensaje(porcentaje)}</p>`;
+        document.getElementById('preguntasGrid').appendChild(div);
+        document.getElementById('btnFinalizar').disabled = true;
+        div.scrollIntoView({ behavior:'smooth' });
+    }
+
+    // ── STATS & TIMER ─────────────────────────────
+    function contarCorrectas() {
+        return examenActual.preguntas.reduce((acc, p, idx) => {
+            const r = examenActual.respuestas[idx];
+            return acc + (r !== null && p.opciones[r].correcto ? 1 : 0);
+        }, 0);
+    }
+    function actualizarStats() {
+        const resp = examenActual.respuestas.filter(r => r !== null).length;
+        const corr = contarCorrectas();
+        document.getElementById('respondidas').textContent = resp;
+        document.getElementById('correctas').textContent  = corr;
+        document.getElementById('porcentaje').textContent =
+            resp > 0 ? ((corr / resp) * 100).toFixed(0) + '%' : '0%';
+    }
+    function iniciarTimer() {
+        timerInterval = setInterval(() => {
+            tiempoRestante--;
+            actualizarTimerDisplay();
+            if (tiempoRestante <= 0) {
+                clearInterval(timerInterval);
+                if (!examenActual.finalizado) { finalizarExamen(); alert('⏰ ¡Tiempo terminado!'); }
+            }
+        }, 1000);
+    }
+    function actualizarTimerDisplay() {
+        const timer = document.getElementById('timer');
+        const m = Math.floor(tiempoRestante / 60), s = tiempoRestante % 60;
+        timer.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        if (tiempoRestante < 300) timer.classList.add('warning');
+        else timer.classList.remove('warning');
+    }
+    function obtenerMensaje(p) {
+        if (p >= 90) return '¡Excelente! Dominas el Primer Parcial 🎉';
+        if (p >= 70) return '¡Muy bien! Sigue practicando 👍';
+        if (p >= 50) return 'Puedes mejorar. Repasa Karnaugh y Álgebra Boole 💪';
+        return 'Sigue estudiando los temas del primer parcial. ¡Tú puedes! 📚';
+    }
+
+    // ── INIT ─────────────────────────────────────
+    // Inicialización automática al cargar la página
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            nuevoExamen();
+        }, 300);
+    });
+    </script>
+</body>
+</html>

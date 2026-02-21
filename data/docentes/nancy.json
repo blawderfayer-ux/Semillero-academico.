@@ -1,0 +1,20 @@
+{
+  "nombre": "Nancy",
+  "stats": {
+    "aprobados": 234,
+    "reprobados": 78,
+    "repechaje": 45
+  },
+  "estudiante": {
+    "nombre": "Cristopher Naid",
+    "carrera": "Ingeniería de Sistemas - 5to Semestre",
+    "telefono": "+591 71234567",
+    "foto": "juan_perez.jpg",
+    "redes": {
+      "facebook": "https://facebook.com/cristophernaid",
+      "instagram": "https://instagram.com/cristophernaid",
+      "whatsapp": "https://wa.me/59171234567",
+      "email": "mailto:cristophernaid@email.com"
+    }
+  }
+}

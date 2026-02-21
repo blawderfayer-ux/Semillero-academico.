@@ -1,0 +1,34 @@
+{
+  "nombre": "Cristopher Naid",
+  "carrera": "Ingeniería de Sistemas",
+  "semestre": "5to Semestre",
+  "universidad": "Universidad Autónoma Gabriel René Moreno",
+  "telefono": "+591 71234567",
+  "foto": "juan_perez.jpg",
+  "bio": "Estudiante apasionado por la tecnología y el aprendizaje colaborativo. Comparto material académico para ayudar a otros estudiantes.",
+  "redes": {
+    "facebook": "https://facebook.com/cristophernaid",
+    "instagram": "https://instagram.com/cristophernaid",
+    "twitter": "https://twitter.com/cristophernaid",
+    "linkedin": "https://linkedin.com/in/cristophernaid",
+    "whatsapp": "https://wa.me/59171234567",
+    "email": "mailto:cristophernaid@email.com"
+  },
+  "materialesProporcionados": [
+    {
+      "docente": "Nancy",
+      "materia": "MAT-101",
+      "codigoMateria": "Cálculo 1",
+      "tipo": "Simulador Completo (3 Parciales)",
+      "fecha": "2025-02-01"
+    },
+    {
+      "docente": "Katime",
+      "materia": "MAT-102",
+      "codigoMateria": "Estructuras Discretas",
+      "tipo": "Modelos de Exámenes",
+      "fecha": "2025-01-15"
+    }
+  ],
+  "agradecimientos": "Gracias por usar este material. Juntos hacemos que el conocimiento sea accesible para todos."
+}

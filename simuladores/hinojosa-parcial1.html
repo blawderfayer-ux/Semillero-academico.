@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1F3A5F">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>Simulador · Primer Parcial · Arquitectura de Computadoras</title>
+        <!-- KaTeX – renderizado LaTeX síncrono y confiable -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="window._katexReady = true;"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+/* ══════════════════════════════════════════════════════
+   SEMILLERO ACADÉMICO – SIMULADOR INSTITUCIONAL V4
+   Diseño diurno · cero fatiga · LaTeX óptimo en móvil
+══════════════════════════════════════════════════════ */
+
+/* ── MODO NOCHE (defecto) ── */
+:root, [data-theme="dark"] {
+    --white:        #E6E8EB;
+    --gray-bg:      #0E1116;
+    --gray-border:  #1F2633;
+    --text:         #E6E8EB;
+    --text-muted:   #9AA4B2;
+    --blue:         #3A7BFF;
+    --blue-lt:      #2F63CC;
+    --blue-soft:    rgba(58,123,255,0.12);
+    --green:        #2E8B6F;
+    --green-soft:   rgba(46,139,111,0.15);
+    --danger:       #C0392B;
+    --danger-soft:  rgba(192,57,43,0.12);
+    --warning:      #D97706;
+    --shadow:       0 4px 14px rgba(0,0,0,0.4);
+    --shadow-lg:    0 10px 28px rgba(0,0,0,0.5);
+    --r:            14px;
+    --r-sm:         8px;
+    --card-bg:      #161B22;
+    --input-bg:     #1A2030;
+    --header-bg:    #0E1116;
+}
+/* ── MODO DÍA ── */
+[data-theme="light"] {
+    --white:        #1C1C1C;
+    --gray-bg:      #F5F7FA;
+    --gray-border:  #E3E6EA;
+    --text:         #1C1C1C;
+    --text-muted:   #6B7280;
+    --blue:         #1F3A5F;
+    --blue-lt:      #2A4D7A;
+    --blue-soft:    rgba(31,58,95,0.07);
+    --green:        #2E8B6F;
+    --green-soft:   rgba(46,139,111,0.08);
+    --danger:       #C0392B;
+    --danger-soft:  rgba(192,57,43,0.07);
+    --warning:      #D97706;
+    --shadow:       0 4px 14px rgba(0,0,0,0.07);
+    --shadow-lg:    0 10px 28px rgba(0,0,0,0.11);
+    --r:            14px;
+    --r-sm:         8px;
+    --card-bg:      #FFFFFF;
+    --input-bg:     #FFFFFF;
+    --header-bg:    #1F3A5F;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--gray-bg); transition: background 0.3s, color 0.3s;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* ── CONTAINER ── */
+.container { max-width: 960px; margin: 0 auto; }
+
+/* ── HEADER ── */
+.header {
+    background: var(--blue);
+    border-radius: var(--r);
+    padding: 20px 28px;
+    margin-bottom: 20px;
+    color: #fff;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-lg);
+}
+.header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.3;
+}
+.header h1 i { color: #93c5fd !important; filter: none !important; }
+.header p { font-size: 13px; color: rgba(255,255,255,0.72); margin-top: 6px; line-height: 1.5; }
+
+/* ── STATS ── */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.stat-card {
+    background: var(--card-bg) !important;
+    border-radius: var(--r) !important;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: var(--shadow) !important;
+    border: 1px solid var(--gray-border) !important;
+    border-top: 3px solid var(--blue) !important;
+    transition: transform 0.15s;
+}
+.stat-card:hover { transform: translateY(-2px); }
+
+.stat-value {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 1.85rem !important;
+    font-weight: 700 !important;
+    color: var(--blue) !important;
+    line-height: 1.1;
+    /* Eliminar gradient-clip del tema anterior */
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: unset !important;
+    background-clip: unset !important;
+}
+
+.stat-label {
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-top: 4px;
+}
+
+/* ── CONTROLES ── */
+.controles {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--gray-border) !important;
+    border-radius: var(--r) !important;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: var(--shadow) !important;
+}
+
+.btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ── BOTONES ── */
+.btn {
+    padding: 9px 16px !important;
+    border: none;
+    border-radius: var(--r-sm) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: none !important;
+    text-decoration: none;
+}
+.btn i { font-size: 12px; }
+.btn:disabled { opacity: 0.42 !important; cursor: not-allowed; transform: none !important; }
+
+.btn-primary { background: var(--blue) !important;    color: #fff !important; }
+.btn-primary:hover:not(:disabled)  { background: var(--blue-lt) !important; transform: translateY(-1px); box-shadow: none !important; }
+.btn-success { background: var(--green) !important;   color: #fff !important; }
+.btn-success:hover:not(:disabled)  { background: #3DA885 !important; transform: translateY(-1px); box-shadow: none !important; }
+.btn-warning { background: var(--warning) !important; color: #fff !important; }
+.btn-warning:hover:not(:disabled)  { background: #B45309 !important; box-shadow: none !important; }
+.btn-danger  { background: var(--danger) !important;  color: #fff !important; }
+.btn-danger:hover:not(:disabled)   { background: #9B2D23 !important; box-shadow: none !important; }
+
+/* ── TIMER ── */
+.timer-container { display: flex; align-items: center; gap: 8px; }
+.timer-label     { font-size: 12px; color: var(--text-muted); }
+
+.timer {
+    background: var(--blue) !important;
+    color: #fff !important;
+    padding: 8px 18px !important;
+    border-radius: var(--r-sm) !important;
+    font-family: 'Poppins', monospace !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    min-width: 96px;
+    text-align: center;
+    letter-spacing: 2px;
+    box-shadow: var(--shadow) !important;
+    transition: background 0.3s;
+}
+.timer.warning-time { background: var(--warning) !important; }
+.timer.danger-time  { background: var(--danger) !important;  animation: pulse 0.8s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.8} }
+
+/* ── PREGUNTAS GRID ── */
+.preguntas-grid { display: flex !important; flex-direction: column; gap: 20px; }
+
+/* ── CARD PREGUNTA ── */
+.pregunta-card {
+    background: var(--card-bg) !important;
+    border-radius: var(--r) !important;
+    box-shadow: var(--shadow) !important;
+    border: 1px solid var(--gray-border) !important;
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s !important;
+}
+.pregunta-card.bloom { border-color: var(--green) !important;  box-shadow: 0 4px 20px rgba(46,139,111,0.18) !important; }
+.pregunta-card.shake { border-color: var(--danger) !important; animation: shakeCard 0.4s ease !important; }
+@keyframes shakeCard {
+    0%,100%{ transform:translateX(0); }
+    25%    { transform:translateX(-6px); }
+    75%    { transform:translateX(6px); }
+}
+
+.pregunta-header {
+    background: var(--gray-bg) !important;
+    border-bottom: 1px solid var(--gray-border) !important;
+    padding: 10px 20px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pregunta-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.pregunta-numero {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: var(--blue) !important;
+    background: var(--blue-soft) !important;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.pregunta-origen { font-size: 12px !important; color: var(--text-muted) !important; }
+
+.pregunta-tipo {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: var(--blue) !important;
+    background: var(--blue-soft) !important;
+    padding: 3px 10px;
+    border-radius: 20px;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.badge-easy { font-size:12px; font-weight:600; padding:3px 10px; border-radius:20px;
+              background:var(--green-soft) !important; color:var(--green) !important; box-shadow:none !important; }
+.badge-hard { font-size:12px; font-weight:600; padding:3px 10px; border-radius:20px;
+              background:var(--danger-soft) !important; color:var(--danger) !important; box-shadow:none !important; }
+
+.pregunta-contenido { padding: 20px 24px !important; }
+
+.pregunta-enunciado {
+    font-family: 'Inter', Georgia, serif !important;
+    font-size: 16px !important;
+    color: var(--text) !important;
+    line-height: 1.7 !important;
+    margin-bottom: 4px;
+}
+
+/* ════════════════════════════════════════════════════
+   BLOQUE LATEX – motor central del renderizado
+   Scroll horizontal suave, color institucional,
+   tamaño escalonado para cada viewport.
+════════════════════════════════════════════════════ */
+.latex-container {
+    background: var(--input-bg) !important;
+    border: 1px solid var(--gray-border) !important;
+    border-left: 4px solid var(--blue) !important;
+    border-radius: 0 var(--r-sm) var(--r-sm) 0 !important;
+    padding: 18px 24px !important;
+    margin: 14px 0 22px !important;
+
+    /* Scroll horizontal para fórmulas largas */
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain;
+
+    /* Centrado del contenido */
+    text-align: center !important;
+
+    /* Sin wrapping agresivo */
+    white-space: nowrap;
+}
+
+/* ── KaTeX display math ── */
+.latex-container .katex-display {
+    color: var(--text) !important;
+    font-size: 1.1em !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    padding: 4px 0 !important;
+    margin: 0 !important;
+    text-align: center !important;
+}
+.latex-container .katex {
+    color: var(--text) !important;
+    font-size: 1.1em !important;
+}
+/* KaTeX inline en opciones */
+.opcion-texto .katex {
+    color: inherit !important;
+    font-size: 1em !important;
+    vertical-align: middle;
+}
+/* KaTeX en feedback */
+.feedback .katex { color: inherit !important; font-size: 0.95em !important; }
+
+/* ── SCROLL HINT ── */
+.latex-container::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 24px;
+    background: linear-gradient(to right, transparent, var(--input-bg));
+    pointer-events: none;
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+.latex-container { position: relative; }
+
+/* ── OPCIONES ── */
+.opciones-grid { display: flex !important; flex-direction: column !important; gap: 10px !important; }
+
+.opcion-btn {
+    width: 100%;
+    background: var(--input-bg) !important;
+    border: 1.5px solid var(--gray-border) !important;
+    border-radius: var(--r-sm) !important;
+    padding: 13px 16px !important;
+    cursor: pointer;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px;
+    text-align: left;
+    transition: border-color 0.18s, background 0.18s, transform 0.12s;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: none !important;
+}
+.opcion-btn:hover:not(:disabled) {
+    border-color: var(--blue) !important;
+    background: var(--blue-soft) !important;
+    transform: translateX(2px);
+}
+.opcion-btn:disabled { cursor: default; }
+
+.opcion-letra {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 28px;
+    height: 28px;
+    border-radius: 50% !important;
+    background: var(--gray-bg) !important;
+    border: 1.5px solid var(--gray-border) !important;
+    color: var(--blue) !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    flex-shrink: 0;
+    transition: all 0.18s;
+    box-shadow: none !important;
+}
+
+.opcion-texto {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    color: var(--text) !important;
+    line-height: 1.55;
+    flex: 1;
+    white-space: normal !important;
+    word-spacing: normal !important;
+    letter-spacing: normal !important;
+}
+
+/* Estados de opción */
+.opcion-btn.selected { border-color: var(--blue) !important; background: var(--blue-soft) !important; }
+.opcion-btn.selected .opcion-letra { background: var(--blue) !important; border-color: var(--blue) !important; color: #fff !important; }
+
+.opcion-btn.correcto { border-color: var(--green) !important; background: var(--green-soft) !important; }
+.opcion-btn.correcto .opcion-letra { background: var(--green) !important; border-color: var(--green) !important; color: #fff !important; }
+.opcion-btn.correcto .opcion-texto { color: #1a5c47 !important; }
+
+.opcion-btn.incorrecto { border-color: var(--danger) !important; background: var(--danger-soft) !important; }
+.opcion-btn.incorrecto .opcion-letra { background: var(--danger) !important; border-color: var(--danger) !important; color: #fff !important; }
+.opcion-btn.incorrecto .opcion-texto { color: #7F1D1D !important; }
+
+/* ── FEEDBACK ── */
+.feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 14px 18px !important;
+    border-radius: var(--r-sm) !important;
+    border: 1px solid var(--gray-border) !important;
+    background: var(--gray-bg) !important;
+    font-size: 14px;
+    line-height: 1.6;
+    box-shadow: none !important;
+}
+.feedback.show { display: block; }
+.feedback.correct   { background: #ECFDF5 !important; border-color: #6EE7B7 !important; }
+.feedback.correct h4 { color: var(--green) !important; margin-bottom: 6px; }
+.feedback.incorrect  { background: #FEF2F2 !important; border-color: #FCA5A5 !important; }
+.feedback.incorrect h4 { color: var(--danger) !important; margin-bottom: 6px; }
+.feedback h4 { font-family: 'Poppins', sans-serif; font-size: 14px; }
+.feedback p  { font-size: 14px; }
+
+/* ── RESULTADO FINAL ── */
+.resultado-final {
+    background: var(--blue) !important;
+    border-radius: var(--r) !important;
+    padding: 40px 32px !important;
+    text-align: center;
+    color: #fff !important;
+    box-shadow: var(--shadow-lg) !important;
+    border: none !important;
+}
+.resultado-final h2 { font-family:'Poppins',sans-serif !important; font-size:22px !important; color:#fff !important; }
+.resultado-final p  { color: rgba(255,255,255,0.78) !important; font-size:15px !important; }
+.nota {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 4.5rem !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+    line-height: 1;
+    margin: 20px 0;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    background: none !important;
+    -webkit-text-fill-color: #fff !important;
+}
+.nota.approved { color: #86efac !important; -webkit-text-fill-color: #86efac !important; }
+.nota.failed   { color: #fca5a5 !important; -webkit-text-fill-color: #fca5a5 !important; }
+
+/* ── LOADING ── */
+.loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-size: 16px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* ── NATURE PARTICLES – ocultar en tema claro ── */
+.nature-particle { display: none !important; }
+
+/* ── FONDO – eliminar gradientes oscuros ── */
+body::before { display: none !important; }
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE MOBILE FIRST
+══════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    body { padding: 12px 10px; }
+
+    .header { padding: 16px 18px !important; border-radius: 12px !important; }
+    .header h1 { font-size: 1.05rem !important; gap: 8px; }
+    .header p  { font-size: 12px; margin-top: 5px; }
+
+    .stats { grid-template-columns: repeat(2,1fr) !important; gap: 8px !important; }
+    .stat-card  { padding: 12px 8px !important; }
+    .stat-value { font-size: 1.5rem !important; }
+
+    .controles {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 10px 14px !important;
+        gap: 8px !important;
+    }
+    .btn { padding: 9px 14px !important; font-size: 12px !important; }
+    .timer { font-size: 1.25rem !important; min-width: 82px !important; padding: 7px 14px !important; }
+
+    .pregunta-contenido { padding: 16px 14px !important; }
+    .pregunta-enunciado { font-size: 15px !important; }
+
+    /* LATEX MOBILE – scroll con barra delgada visible */
+    .latex-container {
+        padding: 14px 16px !important;
+        margin: 12px 0 18px !important;
+        overflow-x: scroll !important;
+        scrollbar-width: thin !important;
+        scrollbar-color: var(--gray-border) transparent !important;
+        white-space: nowrap !important;
+    }
+    .latex-container::-webkit-scrollbar { height: 4px !important; }
+    .latex-container::-webkit-scrollbar-track { background: transparent; }
+    .latex-container::-webkit-scrollbar-thumb { background: var(--gray-border); border-radius: 2px; }
+
+    /* KaTeX escala en móvil: heredado automáticamente */
+
+    .opcion-btn  { padding: 11px 12px !important; gap: 10px; }
+    .opcion-letra{ width: 26px !important; height: 26px !important; font-size: 12px !important; }
+    .opcion-texto{ font-size: 14px !important; }
+
+    .nota { font-size: 3.2rem !important; }
+}
+
+@media (max-width: 400px) {
+    .stat-value { font-size: 1.3rem !important; }
+    .header h1  { font-size: 0.93rem !important; }
+
+    .opcion-texto { font-size: 13px !important; }
+    .btn { padding: 8px 11px !important; font-size: 11px !important; }
+}
+
+    </style>
+
+    <!-- ── THEME SYNC con página principal ── -->
+    <script>
+    (function() {
+        function applySimTheme(t) {
+            document.documentElement.setAttribute('data-theme', t || 'dark');
+        }
+        // Leer del mismo localStorage que usa la app principal
+        var t = localStorage.getItem('semillero-theme') || 'dark';
+        applySimTheme(t);
+        // Escuchar cambios en tiempo real
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'semillero-theme') applySimTheme(e.newValue || 'dark');
+        });
+        // También recibir postMessage del iframe padre
+        window.addEventListener('message', function(e) {
+            if (e.data && e.data.type === 'theme') applySimTheme(e.data.value);
+        });
+    })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-microchip"></i> Primer Parcial · Arquitectura de Computadoras</h1>
+            <p><i class="fas fa-seedling"></i> 4 preguntas aleatorias · Álgebra Boole, Karnaugh y Lógica Combinacional</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalPreguntas">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="respondidas">0</div>
+                <div class="stat-label">Respondidas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="correctas">0</div>
+                <div class="stat-label">Correctas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="porcentaje">0%</div>
+                <div class="stat-label">Puntaje</div>
+            </div>
+        </div>
+
+        <div class="controles">
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="nuevoExamen()">
+                    <i class="fas fa-dice"></i> Nuevo Examen
+                </button>
+                <button class="btn btn-success" onclick="mostrarRespuestas()">
+                    <i class="fas fa-eye"></i> Ver Correctas
+                </button>
+                <button class="btn btn-warning" onclick="ocultarRespuestas()">
+                    <i class="fas fa-eye-slash"></i> Ocultar
+                </button>
+                <button class="btn btn-danger" id="btnFinalizar" onclick="finalizarExamen()">
+                    <i class="fas fa-flag-checkered"></i> Finalizar
+                </button>
+            </div>
+            <div class="timer-container">
+                <i class="fas fa-clock" style="color:var(--neon-orange);font-size:1rem;"></i>
+                <div class="timer" id="timer">30:00</div>
+            </div>
+        </div>
+
+        <div class="preguntas-grid" id="preguntasGrid">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                Cargando examen...
+            </div>
+        </div>
+    </div>
+
+    <script>
+    
+    const bancoPreguntas = [
+        { origen:'Parcial I', numero:1, tipo:'Minimización', dificultad:'hard',
+          enunciado:'Minimizar la función:',
+          formula:'f(x,y,z,w) = \\Sigma(0,5,6,7,10,11,14) + \\Sigma(8,13,15)',
+          opciones:[
+            {texto:"f = x\\'z + yzw\\' + xzw", correcto:true, explicacion:"Correcto. Grupos: x'z (5,7,13,15), yzw' (6,7,14), xzw (10,11,14)"},
+            {texto:"f = x\\'y + zw\\' + xz", correcto:false, explicacion:'Incorrecto. No cubre todos los mintérminos.'},
+            {texto:"f = xz + y\\'w + x\\'y", correcto:false, explicacion:'Incorrecto. La agrupación no es óptima.'}
+          ]
+        },
+        { origen:'Parcial I', numero:2, tipo:'Comparador', dificultad:'hard',
+          enunciado:'De un tren de pulsos de 4 variables ABCD, generar una función que sea 1 cuando CD ≥ AB:',
+          formula:'F(A,B,C,D)',
+          opciones:[
+            {texto:'F = (C \\land \\lnot A) + ((C \\leftrightarrow A) \\land (D \\lor \\lnot B))', correcto:true, explicacion:'Correcto. Comparador completo de 2 bits.'},
+            {texto:'F = (C \\lor A) \\land (D \\lor B)', correcto:false, explicacion:'Incorrecto. No implementa la comparación.'},
+            {texto:'F = (C \\oplus A) \\land (D \\oplus B)', correcto:false, explicacion:'Incorrecto. XOR no sirve para comparar magnitudes.'}
+          ]
+        },
+        { origen:'Parcial I', numero:3, tipo:'Simplificación', dificultad:'hard',
+          enunciado:'Según álgebra de Boole minimizar la función, encuentre los Minterminos y Maxterminos:',
+          formula:'f(x,y,z,w) = z((\\overline{y} + z)(\\overline{x} + \\overline{w})) + xwz + z\\overline{w}',
+          opciones:[
+            {texto:'f = z', correcto:true, explicacion:'Correcto. Todo se simplifica a z. Mintérminos: Σ(2,3,6,7,10,11,14,15)'},
+            {texto:'f = x + y + z', correcto:false, explicacion:'Incorrecto. No es la expresión mínima.'},
+            {texto:'f = z(\\overline{x} + w)', correcto:false, explicacion:'Incorrecto. Se puede simplificar más.'}
+          ]
+        },
+        { origen:'Parcial II', numero:1, tipo:'Minimización', dificultad:'hard',
+          enunciado:'Minimizar la función según MCluskey y Karnaugh comparar las respuestas:',
+          formula:'f(a,b,c,d) = \\Sigma(0,1,3,4,7,8,11,12,14) + \\Sigma(13,15)',
+          opciones:[
+            {texto:'f = \\overline{c}\\overline{d} + b c + \\overline{a} c \\overline{d}', correcto:true, explicacion:'Correcto. Usando los términos indiferentes 13 y 15.'},
+            {texto:'f = a b + c d + \\overline{a}\\overline{b}', correcto:false, explicacion:'Incorrecto. No aprovecha los indiferentes.'},
+            {texto:'f = \\overline{a} b + c \\overline{d} + a c', correcto:false, explicacion:'Incorrecto. Faltan términos.'}
+          ]
+        },
+        { origen:'Parcial II', numero:2, tipo:'Formas Canónicas', dificultad:'hard',
+          enunciado:'Representar la función en sus dos modelos canónicos. Minimizar y dibujar el circuito:',
+          formula:'f(a,b,c,d) = \\overline{ab}(\\overline{c}+\\overline{ad}) + \\overline{a}(\\overline{bd}+d)',
+          opciones:[
+            {texto:'f = \\overline{a} + \\overline{b}\\overline{c} + \\overline{b}\\overline{d}', correcto:true, explicacion:'Correcto. Usando absorción y distributiva.'},
+            {texto:'f = \\overline{a} + \\overline{b}c + \\overline{a}d', correcto:false, explicacion:'Incorrecto. Los términos no son correctos.'},
+            {texto:'f = \\overline{a}\\overline{b} + \\overline{c}\\overline{d}', correcto:false, explicacion:'Incorrecto. Falta simplificar.'}
+          ]
+        },
+        { origen:'Parcial II', numero:3, tipo:'Detector', dificultad:'easy',
+          enunciado:'Diseñar un sistema combinacional de 4 entradas para detectar Múltiplos de 2 o 4:',
+          formula:'F(d_3,d_2,d_1,d_0)',
+          opciones:[
+            {texto:'F = \\overline{d_0}', correcto:true, explicacion:'Correcto. Múltiplos de 2 o 4 = números pares.'},
+            {texto:'F = d_0', correcto:false, explicacion:'Incorrecto. Eso detecta números impares.'},
+            {texto:'F = d_0 \\land d_1', correcto:false, explicacion:'Incorrecto. No detecta todos los pares.'}
+          ]
+        },
+        { origen:'Parcial III', numero:1, tipo:'Minimización', dificultad:'hard',
+          enunciado:'Minimizar la función según MCluskey y Karnaugh:',
+          formula:'f(a,b,c,d) = \\Sigma(0,1,3,4,7,8,10,12,14) + \\Sigma(11,15)',
+          opciones:[
+            {texto:'f = a c \\overline{d} + \\overline{a} b c + \\overline{a}\\overline{b}\\overline{c}', correcto:true, explicacion:'Correcto. Usando los indiferentes 11 y 15.'},
+            {texto:'f = a b + c d + \\overline{a}\\overline{b}', correcto:false, explicacion:'Incorrecto. No cubre todos los términos.'},
+            {texto:'f = \\overline{c} d + a b + \\overline{a}c', correcto:false, explicacion:'Incorrecto. Agrupación no óptima.'}
+          ]
+        },
+        { origen:'Parcial III', numero:3, tipo:'Detector', dificultad:'easy',
+          enunciado:'Diseñar un sistema de 5 entradas para detectar Múltiplos de 2 o 3:',
+          formula:'F(e,d,c,b,a) \\text{ con 5 bits}',
+          opciones:[
+            {texto:'F = \\overline{a} + (\\text{múltiplos de 3})', correcto:true, explicacion:'Correcto. Se necesita tabla de verdad para múltiplos de 3.'},
+            {texto:'F = \\overline{a}', correcto:false, explicacion:'Incorrecto. Solo detecta pares, no múltiplos de 3.'},
+            {texto:'F = a \\land b \\land c', correcto:false, explicacion:'Incorrecto. No tiene relación.'}
+          ]
+        },
+        { origen:'Parcial IV', numero:1, tipo:'Minimización', dificultad:'hard',
+          enunciado:'Función Mínima con Álgebra de Boole y Karnaugh:',
+          formula:'f(x,y,z,w) = \\Sigma(2,3,5,7,8,10,11,13)',
+          opciones:[
+            {texto:'f = x\\overline{y} + yz + \\overline{x}zw', correcto:true, explicacion:'Correcto. Agrupaciones del mapa de Karnaugh.'},
+            {texto:'f = xy + zw + xz', correcto:false, explicacion:'Incorrecto.'},
+            {texto:'f = \\overline{x}y + z\\overline{w} + xz', correcto:false, explicacion:'Incorrecto.'}
+          ]
+        },
+        { origen:'Parcial IV', numero:2, tipo:'Indiferencia', dificultad:'hard',
+          enunciado:'Minimizar la función con términos de indiferencia:',
+          formula:'f(x,y,z,w) = \\Sigma(2,3,5,7,8,10,11,13) + \\emptyset(12,14,15)',
+          opciones:[
+            {texto:'f = x\\overline{y} + yz + \\overline{x}z', correcto:true, explicacion:'Correcto. Usando indiferentes para simplificar.'},
+            {texto:'f = x\\overline{y} + yz + \\overline{x}zw', correcto:false, explicacion:'Se puede simplificar más con indiferentes.'},
+            {texto:'f = xy + zw + xz', correcto:false, explicacion:'Incorrecto.'}
+          ]
+        },
+        { origen:'Parcial V', numero:1, tipo:'Minimización', dificultad:'easy',
+          enunciado:'Minimizar usando Karnaugh y M.Cluskey:',
+          formula:'F = \\Sigma(0,1,3,5,6,7,9,10,11,13) + \\emptyset(2,12,14)',
+          opciones:[
+            {texto:'F = 1', correcto:true, explicacion:'Correcto. Todos los términos son 1 o indiferentes.'},
+            {texto:'F = \\overline{a} + b + c', correcto:false, explicacion:'Incorrecto.'},
+            {texto:'F = a + b + c + d', correcto:false, explicacion:'Incorrecto.'}
+          ]
+        },
+        { origen:'Parcial V', numero:2, tipo:'Detector', dificultad:'easy',
+          enunciado:'Detectar dos 0 seguidos en tren de 4 bits:',
+          formula:'F(b_3,b_2,b_1,b_0)',
+          opciones:[
+            {texto:'F = (\\overline{b_0}\\overline{b_1}) + (\\overline{b_1}\\overline{b_2}) + (\\overline{b_2}\\overline{b_3})', correcto:true, explicacion:'Correcto. Detecta cualquier par de ceros consecutivos.'},
+            {texto:'F = \\overline{b_0} + \\overline{b_1} + \\overline{b_2} + \\overline{b_3}', correcto:false, explicacion:'Detecta cualquier cero, no necesariamente seguidos.'},
+            {texto:'F = \\overline{b_0}\\overline{b_1}\\overline{b_2}\\overline{b_3}', correcto:false, explicacion:'Solo cuando todos son cero.'}
+          ]
+        },
+        { origen:'Parcial V', numero:3, tipo:'Formas Canónicas', dificultad:'hard',
+          enunciado:'Representar en formas canónicas, minimizar y dibujar circuito:',
+          formula:'f(a,b,c,d) = \\overline{cd}(\\overline{a+b}) + a[\\overline{b\\overline{c}}] + (c+d)',
+          opciones:[
+            {texto:'f = \\overline{a}\\overline{b}\\overline{c}\\overline{d} + a\\overline{b} + c + d', correcto:true, explicacion:'Correcto. Simplificación obtenida.'},
+            {texto:'f = a + b + c + d', correcto:false, explicacion:'Demasiado simplificado.'},
+            {texto:'f = \\overline{a}\\overline{b}\\overline{c}\\overline{d} + a + c + d', correcto:false, explicacion:'Falta término.'}
+          ]
+        },
+        { origen:'Parcial VI', numero:2, tipo:'Detector', dificultad:'easy',
+          enunciado:'Detectar transición 1→0 en tren de pulsos de 4 bits:',
+          formula:'F(b_3,b_2,b_1,b_0)',
+          opciones:[
+            {texto:'F = (b_0 \\land \\overline{b_1}) + (b_1 \\land \\overline{b_2}) + (b_2 \\land \\overline{b_3})', correcto:true, explicacion:'Correcto. Detecta transición 1→0.'},
+            {texto:'F = (\\overline{b_0} \\land b_1) + (\\overline{b_1} \\land b_2) + (\\overline{b_2} \\land b_3)', correcto:false, explicacion:'Eso detecta transición 0→1.'},
+            {texto:'F = b_0 + b_1 + b_2 + b_3', correcto:false, explicacion:'Detecta cualquier 1.'}
+          ]
+        },
+        { origen:'Parcial VI', numero:3, tipo:'Formas Canónicas', dificultad:'hard',
+          enunciado:'Representar en formas canónicas, minimizar y dibujar circuito:',
+          formula:'f(a,b,c,d) = \\overline{cd}(\\overline{a+b}) + a[\\overline{b\\overline{c}}] + (\\overline{c}+d)',
+          opciones:[
+            {texto:'f = 1', correcto:true, explicacion:'Correcto. Después de simplificar, la función es siempre 1.'},
+            {texto:'f = \\overline{a} + b + c', correcto:false, explicacion:'Incorrecto.'},
+            {texto:'f = a + \\overline{b} + \\overline{c}', correcto:false, explicacion:'Incorrecto.'}
+          ]
+        }
+    ];
+
+
+    // ── NATURE ANIMATION ──────────────────────────
+    const NATURE_SYMBOLS = ['🌿','🍃','🌱','🌾','🍀','🌺','🌸','🍂','🌻','🌼','🍁','✨'];
+
+    function spawnNatureParticles(anchorEl) {
+        const rect = anchorEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top  + rect.height / 2;
+        const count = 5;
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement('div');
+            p.className = 'nature-particle';
+            p.textContent = NATURE_SYMBOLS[Math.floor(Math.random() * NATURE_SYMBOLS.length)];
+            const spread = 60;
+            const x = cx + (Math.random() - 0.5) * spread;
+            const y = cy + (Math.random() - 0.5) * 20;
+            p.style.left = x + 'px';
+            p.style.top  = y + 'px';
+            p.style.animationDelay = (i * 0.08) + 's';
+            document.body.appendChild(p);
+            p.addEventListener('animationend', () => p.remove());
+        }
+    }
+
+    // ── STATE ─────────────────────────────────────
+    let examenActual = { preguntas:[], respuestas:[], finalizado:false };
+    let tiempoRestante = 1800;
+    let timerInterval;
+
+    // ── HELPERS ──────────────────────────────────
+    function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    // FUNCIÓN MEJORADA PARA FORMATEAR TEXTO CON LATEX
+    // Preserva espacios y solo renderiza fórmulas matemáticas
+    // ══════════════════════════════════════════════════════════════
+    function formatearTextoOpcion(texto) {
+        // Validar que el texto existe y es string
+        if (!texto || typeof texto !== 'string') {
+            return texto || '';
+        }
+        
+        // Preservar el texto original con espacios
+        let textoLimpio = texto.trim();
+        
+        // Detectar si es una fórmula LaTeX pura (comienza con símbolos matemáticos)
+        const esFormulaCompleta = /^[A-Za-z_\\{}\[\]()^=+\-*/<>≤≥≠\s\d']+$/.test(textoLimpio) &&
+                                   /[\\{}^_=]/.test(textoLimpio);
+        
+        // Si contiene comandos LaTeX explícitos como \overline, \land, \lor, etc.
+        const tieneComandosLatex = /\\(overline|underline|land|lor|lnot|oplus|leftrightarrow|Sigma|text|frac|sqrt|sum|prod|int|partial|nabla|infty|alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|sigma|tau|phi|omega)/i.test(textoLimpio);
+        
+        // Si es texto que parece ser solo palabras normales (sin símbolos matemáticos significativos)
+        const esTextoNormal = /^[A-Za-záéíóúüñÁÉÍÓÚÜÑ\s,.\-:;()0-9]+$/.test(textoLimpio) && !tieneComandosLatex;
+        
+        if (esTextoNormal) {
+            // Es texto normal - devolver sin modificar, preservando espacios
+            return textoLimpio;
+        }
+        
+        if (tieneComandosLatex || esFormulaCompleta) {
+            // Es una fórmula matemática - envolver en delimitadores LaTeX
+            // Pero usar \text{} para las partes que son texto puro
+            return `\\(${textoLimpio}\\)`;
+        }
+        
+        // Caso mixto: texto con algunos símbolos pero que parece más texto que fórmula
+        // Devolver como texto normal para evitar problemas de espacios
+        return textoLimpio;
+    }
+    
+    // Función auxiliar para sanitizar texto y preservar espacios
+    function sanitizarTexto(texto) {
+        if (!texto) return '';
+        // Asegurar que los espacios múltiples se preserven como espacios simples
+        return String(texto).replace(/\s+/g, ' ').trim();
+    }
+
+    function seleccionar4() {
+        const faciles   = shuffle(bancoPreguntas.filter(p => p.dificultad === 'easy'));
+        const dificiles = shuffle(bancoPreguntas.filter(p => p.dificultad === 'hard'));
+        const easy2  = faciles.slice(0, 2);
+        const hard2  = dificiles.slice(0, 2);
+        return shuffle([...easy2, ...hard2]);
+    }
+
+    // ── NUEVO EXAMEN ──────────────────────────────
+    function nuevoExamen() {
+        examenActual.finalizado = false;
+        tiempoRestante = 1800;
+        actualizarTimerDisplay();
+        if (timerInterval) clearInterval(timerInterval);
+        iniciarTimer();
+        document.getElementById('btnFinalizar').disabled = false;
+
+        examenActual.preguntas  = seleccionar4().map(p => ({ ...p, seleccion:null }));
+        examenActual.respuestas = new Array(4).fill(null);
+        renderizarExamen();
+        actualizarStats();
+        window.scrollTo({ top:0, behavior:'smooth' });
+    }
+
+    // ── RENDER COMPLETO (solo al cargar / nuevo examen) ──────
+    function renderizarExamen() {
+        const grid = document.getElementById('preguntasGrid');
+        if (!examenActual.preguntas.length) {
+            grid.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>';
+            return;
+        }
+        const letras = ['A','B','C'];
+        const fin    = examenActual.finalizado;
+        let html = '';
+
+        examenActual.preguntas.forEach((pregunta, idx) => {
+            const badgeHtml = pregunta.dificultad === 'easy'
+                ? '<span class="badge-easy">🌱 Fácil</span>'
+                : '<span class="badge-hard">🔥 Difícil</span>';
+
+            let opcionesHTML = '';
+            pregunta.opciones.forEach((opcion, i) => {
+                const sel = examenActual.respuestas[idx] === i;
+                let cls = 'opcion-btn';
+                if (fin) {
+                    if (opcion.correcto)     cls += ' correcto';
+                    else if (sel)            cls += ' incorrecto';
+                } else if (sel)             cls += ' selected';
+
+                opcionesHTML += `
+                    <button class="${cls}" id="btn-${idx}-${i}"
+                            onclick="seleccionarOpcion(${idx},${i},event)"
+                            ${fin ? 'disabled' : ''}>
+                        <span class="opcion-letra">${letras[i]}</span>
+                        <span class="opcion-texto">${formatearTextoOpcion(opcion.texto)}</span>
+                    </button>`;
+            });
+
+            const resp   = examenActual.respuestas[idx];
+            const fbCls  = resp !== null ? (pregunta.opciones[resp].correcto ? 'correct' : 'incorrect') : '';
+            const fbShow = resp !== null ? 'show' : '';
+            const fbHtml = resp !== null ? `
+                <h4><i class="fas fa-${pregunta.opciones[resp].correcto ? 'check-circle':'times-circle'}"></i>
+                ${pregunta.opciones[resp].correcto ? '¡Correcto!':'Incorrecto'}</h4>
+                <p>${pregunta.opciones[resp].explicacion}</p>` : '';
+
+            html += `
+                <div class="pregunta-card" id="card-${idx}">
+                    <div class="pregunta-header">
+                        <div class="pregunta-meta">
+                            <span class="pregunta-origen">${pregunta.origen}</span>
+                            <span class="pregunta-numero">${idx+1}</span>
+                            <span class="pregunta-tipo">${pregunta.tipo}</span>
+                            ${badgeHtml}
+                        </div>
+                    </div>
+                    <div class="pregunta-contenido">
+                        <div class="pregunta-enunciado">${pregunta.enunciado}</div>
+                        <div class="latex-container">\\[${pregunta.formula}\\]</div>
+                        <div class="opciones-grid">${opcionesHTML}</div>
+                        <div class="feedback ${fbShow} ${fbCls}" id="feedback-${idx}">${fbHtml}</div>
+                    </div>
+                </div>`;
+        });
+
+        grid.innerHTML = html;
+        document.getElementById('totalPreguntas').textContent = examenActual.preguntas.length;
+        actualizarStats();
+        // Renderizar LaTeX UNA sola vez después de escribir el DOM
+        renderLatex(grid);
+    }
+
+    // ── ACTUALIZAR ESTADO SIN DESTRUIR DOM ──────────────────
+    // Solo actualiza clases CSS y feedback; NO toca innerHTML de la fórmula
+    function actualizarEstadoOpcion(preguntaIdx) {
+        const pregunta = examenActual.preguntas[preguntaIdx];
+        const resp     = examenActual.respuestas[preguntaIdx];
+        const fin      = examenActual.finalizado;
+        const letras   = ['A','B','C'];
+
+        pregunta.opciones.forEach((opcion, i) => {
+            const btn = document.getElementById(`btn-${preguntaIdx}-${i}`);
+            if (!btn) return;
+            // Reset clases
+            btn.className = 'opcion-btn';
+            if (fin) {
+                if (opcion.correcto)            btn.classList.add('correcto');
+                else if (resp === i)            btn.classList.add('incorrecto');
+                btn.disabled = true;
+            } else {
+                if (resp === i)                 btn.classList.add('selected');
+                btn.disabled = false;
+            }
+        });
+
+        // Actualizar feedback
+        const fb = document.getElementById(`feedback-${preguntaIdx}`);
+        if (!fb) return;
+        if (resp !== null) {
+            const correcto = pregunta.opciones[resp].correcto;
+            fb.className = `feedback show ${correcto ? 'correct' : 'incorrect'}`;
+            fb.innerHTML = `
+                <h4><i class="fas fa-${correcto ? 'check-circle':'times-circle'}"></i>
+                ${correcto ? '¡Correcto!':'Incorrecto'}</h4>
+                <p>${pregunta.opciones[resp].explicacion}</p>`;
+        } else {
+            fb.className = 'feedback';
+            fb.innerHTML = '';
+        }
+    }
+
+    // ── SELECT OPTION ────────────────────────────────────────
+    function seleccionarOpcion(idx, optIdx, event) {
+        if (examenActual.finalizado) return;
+        examenActual.respuestas[idx] = optIdx;
+        examenActual.preguntas[idx].seleccion = optIdx;
+
+        const isCorrect = examenActual.preguntas[idx].opciones[optIdx].correcto;
+        const card = document.getElementById('card-' + idx);
+
+        if (event && event.currentTarget) spawnNatureParticles(event.currentTarget);
+
+        if (card) {
+            card.classList.remove('bloom','shake');
+            void card.offsetWidth;
+            card.classList.add(isCorrect ? 'bloom' : 'shake');
+            card.addEventListener('animationend', () => card.classList.remove('bloom','shake'), { once:true });
+        }
+
+        // Solo actualizar estado CSS — NO destruir el DOM con innerHTML
+        actualizarEstadoOpcion(idx);
+        actualizarStats();
+    }
+
+    // ── SHOW/HIDE ANSWERS ────────────────────────────────────
+    function mostrarRespuestas() {
+        examenActual.preguntas.forEach((p, idx) => {
+            examenActual.respuestas[idx] = p.opciones.findIndex(o => o.correcto);
+            actualizarEstadoOpcion(idx);
+        });
+        actualizarStats();
+    }
+    function ocultarRespuestas() {
+        examenActual.preguntas.forEach((p, idx) => {
+            examenActual.respuestas[idx] = null;
+            actualizarEstadoOpcion(idx);
+        });
+        actualizarStats();
+    }
+
+    // ── FINALIZE ─────────────────────────────────────────────
+    function finalizarExamen() {
+        examenActual.finalizado = true;
+        if (timerInterval) clearInterval(timerInterval);
+
+        // Marcar todas las opciones según resultado final (sin destruir DOM)
+        examenActual.preguntas.forEach((p, idx) => actualizarEstadoOpcion(idx));
+        actualizarStats();
+
+        const correctas  = contarCorrectas();
+        const total      = examenActual.preguntas.length;
+        const porcentaje = (correctas / total) * 100;
+
+        const div = document.createElement('div');
+        div.className = 'resultado-final';
+        div.innerHTML = `
+            <h2><i class="fas fa-flag-checkered"></i> Examen Finalizado</h2>
+            <div class="nota">${porcentaje.toFixed(0)}%</div>
+            <p style="font-size:1.15rem;margin-bottom:0.4rem;">${correctas} de ${total} respuestas correctas</p>
+            <p style="font-size:1rem;opacity:0.9;">${obtenerMensaje(porcentaje)}</p>`;
+        document.getElementById('preguntasGrid').appendChild(div);
+        document.getElementById('btnFinalizar').disabled = true;
+        div.scrollIntoView({ behavior:'smooth' });
+    }
+
+    // ── STATS & TIMER ─────────────────────────────────────────
+    function contarCorrectas() {
+        return examenActual.preguntas.reduce((acc, p, idx) => {
+            const r = examenActual.respuestas[idx];
+            return acc + (r !== null && p.opciones[r].correcto ? 1 : 0);
+        }, 0);
+    }
+    function actualizarStats() {
+        const resp = examenActual.respuestas.filter(r => r !== null).length;
+        const corr = contarCorrectas();
+        document.getElementById('respondidas').textContent = resp;
+        document.getElementById('correctas').textContent   = corr;
+        document.getElementById('porcentaje').textContent  =
+            resp > 0 ? ((corr / resp) * 100).toFixed(0) + '%' : '0%';
+    }
+    function iniciarTimer() {
+        timerInterval = setInterval(() => {
+            tiempoRestante--;
+            actualizarTimerDisplay();
+            if (tiempoRestante <= 0) {
+                clearInterval(timerInterval);
+                if (!examenActual.finalizado) { finalizarExamen(); alert('⏰ ¡Tiempo terminado!'); }
+            }
+        }, 1000);
+    }
+    function actualizarTimerDisplay() {
+        const timer = document.getElementById('timer');
+        const m = Math.floor(tiempoRestante / 60), s = tiempoRestante % 60;
+        timer.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        if (tiempoRestante < 300) timer.classList.add('warning');
+        else timer.classList.remove('warning');
+    }
+    function obtenerMensaje(p) {
+        if (p >= 90) return '¡Excelente! Dominas el material 🎉';
+        if (p >= 70) return '¡Muy bien! Sigue practicando 👍';
+        if (p >= 50) return 'Puedes mejorar. Repasa los temas 💪';
+        return 'Sigue estudiando. ¡Tú puedes! 📚';
+    }
+
+    // ── KATEX render ──────────────────────────────────────
+    function renderLatex(container) {
+        function doKatex() {
+            if (window.renderMathInElement) {
+                renderMathInElement(container, {
+                    delimiters: [
+                        { left: '\\[', right: '\\]', display: true  },
+                        { left: '\\(',  right: '\\)',  display: false },
+                        { left: '$$',   right: '$$',   display: true  },
+                        { left: '$',    right: '$',    display: false }
+                    ],
+                    throwOnError: false,
+                    strict: false
+                });
+            } else {
+                setTimeout(doKatex, 150);
+            }
+        }
+        if (window._mjTimer) clearTimeout(window._mjTimer);
+        window._mjTimer = setTimeout(doKatex, 30);
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    // INICIALIZACIÓN AUTOMÁTICA - Inicia el examen al cargar la página
+    // ══════════════════════════════════════════════════════════════
+    document.addEventListener('DOMContentLoaded', function() {
+        // Esperar un poco para que KaTeX se cargue
+        setTimeout(function() {
+            nuevoExamen();
+        }, 300);
+    });
+
+    </script>
+</body>
+</html>

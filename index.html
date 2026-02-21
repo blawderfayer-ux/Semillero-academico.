@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semillero Académico – FICCT</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+</head>
+<body>
+
+    <!-- ── HEADER ─────────────────────────────────────────────── -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo-area" onclick="navigateTo('inicio')">
+                <img src="assets/images/logo.png" alt="Semillero Académico">
+                <div>
+                    <span class="brand-name">Semillero Académico</span>
+                    <span class="brand-sub">FICCT · Universidad</span>
+                </div>
+            </div>
+
+            <nav class="main-nav" id="mainNav">
+                <button class="nav-link active" data-view="inicio" onclick="navigateTo('inicio')">🏠 Inicio</button>
+                <button class="nav-link" data-view="semestres" onclick="navigateTo('semestres')">📚 Semestre</button>
+                <button class="nav-link" data-view="recomendaciones" onclick="navigateTo('recomendaciones')">⭐ Docente</button>
+                <button class="nav-link" data-view="horarios" onclick="navigateTo('horarios')">📅 Horario</button>
+                <button class="nav-link" data-view="programadores" onclick="navigateTo('programadores')">💻 Programadores</button>
+                <button class="nav-link" data-view="metas" onclick="navigateTo('metas')">🎯 Metas y Preguntas</button>
+                <button class="nav-link" data-view="auxiliares" onclick="navigateTo('auxiliares')">Aux 🤝</button>
+            </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema">🌙</button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── MOBILE NAV DRAWER ──────────────────────────────────── -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose">&times;</button>
+        <div style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;color:var(--text-muted);padding:0 16px 8px;margin-top:8px;text-transform:uppercase;letter-spacing:0.5px;">Navegación</div>
+        <button class="nav-link active" data-view="inicio" onclick="navigateTo('inicio');closeMobileNav()">🏠 Inicio</button>
+        <button class="nav-link" data-view="semestres" onclick="navigateTo('semestres');closeMobileNav()">📚 Semestre</button>
+        <button class="nav-link" data-view="recomendaciones" onclick="navigateTo('recomendaciones');closeMobileNav()">⭐ Docente</button>
+        <button class="nav-link" data-view="horarios" onclick="navigateTo('horarios');closeMobileNav()">📅 Horario</button>
+        <button class="nav-link" data-view="programadores" onclick="navigateTo('programadores');closeMobileNav()">💻 Programadores</button>
+        <button class="nav-link" data-view="metas" onclick="navigateTo('metas');closeMobileNav()">🎯 Metas y Preguntas</button>
+        <button class="nav-link" data-view="auxiliares" onclick="navigateTo('auxiliares');closeMobileNav()">Aux 🤝</button>
+        <div class="mobile-theme-row">
+            <span id="mobileThemeLabel">🌙 Modo oscuro</span>
+            <button onclick="toggleTheme()" style="background:var(--accent);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;">Cambiar</button>
+        </div>
+    </div>
+
+    <!-- Overlay mobile -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ── CONTENIDO PRINCIPAL ────────────────────────────────── -->
+    <main>
+        <div class="page-wrapper">
+
+            <!-- ==================== INICIO ==================== -->
+            <section id="view-inicio" class="view active">
+
+                <div class="inicio-container">
+                    <!-- Texto bienvenida -->
+                    <div class="welcome-message">
+                        <h1>Semillero<br>Académico</h1>
+                        <p class="typewriter-text" id="typewriterText"></p>
+                        <div class="cta-buttons">
+                            <button class="btn-primary" onclick="navigateTo('semestres')">
+                                📚 Explorar Materias
+                            </button>
+                            <button class="btn-secondary" onclick="navigateTo('horarios')">
+                                📅 Crear Horario
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero image dinámica: día / noche -->
+                    <div class="hero-img-container" id="heroImgContainer">
+                        <!-- Canvas de partículas: detrás de todo -->
+                        <canvas class="hero-particles-canvas" id="heroParticles"></canvas>
+
+                        <!-- Marco decorativo + imagen -->
+                        <div class="hero-img-wrap">
+                            <div class="hero-frame" id="heroFrame">
+                                <!-- Imagen de DÍA (modo claro) -->
+                                <img src="assets/images/dia.jpg"
+                                     alt="Semillero Académico — Día"
+                                     class="hero-scene-img hero-day-img"
+                                     id="heroDayImg">
+                                <!-- Imagen de NOCHE (modo oscuro) -->
+                                <img src="assets/images/noche.jpg"
+                                     alt="Semillero Académico — Noche"
+                                     class="hero-scene-img hero-night-img"
+                                     id="heroNightImg">
+                                <!-- Partículas internas del marco -->
+                                <div class="hero-frame-particles" id="heroFrameParticles"></div>
+                            </div>
+                            <!-- Sombra difusa bajo el marco -->
+                            <div class="hero-img-glow" id="heroGlow"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats rápidas -->
+                <div class="inicio-stats">
+                    <div class="stat-card">
+                        <div class="stat-num">9</div>
+                        <div class="stat-label">Semestres disponibles</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">+30</div>
+                        <div class="stat-label">Docentes evaluados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num">1er</div>
+                        <div class="stat-label">Gestión 2026</div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ==================== SEMESTRES ==================== -->
+            <section id="view-semestres" class="view">
+                <div class="view-header">
+                    <h2>Selecciona tu Semestre</h2>
+                    <p class="view-subtitle">Explora las materias, docentes y recursos de cada semestre</p>
+                </div>
+
+                <div class="semester-selector">
+                    <button class="semester-btn" onclick="loadSemester('primero')">
+                        <span class="semester-icon">📘</span>
+                        <span>Primer Semestre</span>
+                    </button>
+                    <button class="semester-btn" onclick="loadSemester('segundo')">
+                        <span class="semester-icon">📗</span>
+                        <span>Segundo Semestre</span>
+                    </button>
+                </div>
+
+                <div id="materias-container" class="materias-grid"></div>
+            </section>
+
+            <!-- ==================== RECOMENDACIONES ==================== -->
+            <section id="view-recomendaciones" class="view">
+
+                <div class="rec-page-header">
+                    <div class="rec-badge-pill">FICCT · 1/2026</div>
+                    <h2 class="rec-title">Recomendación Docente</h2>
+                    <p class="rec-subtitle">Facultad de Ciencias de la Computación y Telecomunicaciones</p>
+                    <div class="rec-legend">
+                        <span class="leg-dot leg-b">Bueno</span>
+                        <span class="leg-dot leg-r">Regular</span>
+                        <span class="leg-dot leg-m">Malo</span>
+                        <span class="leg-dot leg-mm">Muy malo</span>
+                    </div>
+                </div>
+
+                <div class="rec-controls">
+                    <div class="rec-tabs" id="recTabs">
+                        <button class="rec-tab active" onclick="showRecSem(1,this)">Sem 1</button>
+                        <button class="rec-tab" onclick="showRecSem(2,this)">Sem 2</button>
+                        <button class="rec-tab" onclick="showRecSem(3,this)">Sem 3</button>
+                        <button class="rec-tab" onclick="showRecSem(4,this)">Sem 4</button>
+                        <button class="rec-tab" onclick="showRecSem(5,this)">Sem 5</button>
+                        <button class="rec-tab" onclick="showRecSem(6,this)">Sem 6</button>
+                        <button class="rec-tab" onclick="showRecSem(7,this)">Sem 7</button>
+                        <button class="rec-tab" onclick="showRecSem(8,this)">Sem 8</button>
+                        <button class="rec-tab" onclick="showRecSem(9,this)">Sem 9</button>
+                        <button class="rec-tab" onclick="showRecSem('electivas',this)">Electivas</button>
+                    </div>
+                    <input type="text" id="recSearch" class="rec-search"
+                        placeholder="🔍 Buscar docente o materia..."
+                        oninput="filterRec(this.value)">
+                </div>
+
+                <div id="recContainer" class="rec-container"></div>
+
+                <!-- ===== COLABORACIÓN ===== -->
+                <div class="rec-special-block colab-block">
+                    <h4>🤝 Colaboración con Semillero Académico y Anonymous Ficct</h4>
+                    <div class="rec-special-img-wrap">
+                        <img src="assets/images/ColabSemiller.png" alt="Colaboración Semillero Académico y Anonymous Ficct" class="rec-special-img" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- ===== DEDICATORIA ===== -->
+                <div class="rec-creditos">
+                    <div class="rec-cred-grid">
+                        <div class="rec-cred-dedi">
+                            <h4>💚 Dedicatoria</h4>
+                            <p>Proyecto netamente académico nacido por la iniciativa de varios estudiantes, hecho por estudiantes para los mismos estudiantes, como un apoyo para todos ustedes.</p>
+                            <p class="rec-firma">— Atte: Marco Zegarra, Cristopher Carballo, Diego Iglesias y todos los colaboradores</p>
+                        </div>
+                        <div class="rec-cred-right">
+                            <h4>👥 Créditos</h4>
+                            <div class="rec-autor">
+                                <small>Autor del documento</small>
+                                <strong>Cristopher Naid Carballo Lopez</strong>
+                                <a href="https://wa.me/59169186716" target="_blank">📱 +591 69186716</a>
+                            </div>
+                            <div class="rec-colab-grid">
+                                <a href="https://wa.me/59169186716" class="rec-colab" target="_blank"><b>Cristopher Carballo</b><small>69186716</small></a>
+                                <a href="https://wa.me/59171398423" class="rec-colab" target="_blank"><b>Marco A. Zegarra</b><small>71398423</small></a>
+                                <a href="https://wa.me/59173159598" class="rec-colab" target="_blank"><b>Diego Iglesias</b><small>73159598</small></a>
+                                <a href="https://wa.me/59167834823" class="rec-colab" target="_blank"><b>Maddox Taborga</b><small>67834823</small></a>
+                                <a href="https://wa.me/59175395481" class="rec-colab" target="_blank"><b>Valles</b><small>75395481</small></a>
+                                <a href="https://wa.me/59160943176" class="rec-colab" target="_blank"><b>Santiago Ramos</b><small>60943176</small></a>
+                                <a href="https://wa.me/59179841654" class="rec-colab" target="_blank"><b>Kato</b><small>79841654</small></a>
+                                <a href="https://wa.me/59163426247" class="rec-colab" target="_blank"><b>Patricia Rodríguez</b><small>63426247</small></a>
+                                <a href="https://wa.me/59160869479" class="rec-colab" target="_blank"><b>Yoel Bulacia</b><small>60869479</small></a>
+                                <a href="https://wa.me/59178234872" class="rec-colab" target="_blank"><b>Derek Montenegro</b><small>78234872</small></a>
+                                <a href="https://wa.me/59167988616" class="rec-colab" target="_blank"><b>Juan Pablo Vidal</b><small>67988616</small></a>
+                                <a href="https://wa.me/59172186660" class="rec-colab" target="_blank"><b>Alexander Vela</b><small>72186660</small></a>
+                                <a href="https://wa.me/59170052449" class="rec-colab" target="_blank"><b>José F. Baptista</b><small>70052449</small></a>
+                                <a href="https://wa.me/59177047942" class="rec-colab" target="_blank"><b>Samuel Ramos</b><small>77047942</small></a>
+                                <a href="https://wa.me/59169286142" class="rec-colab" target="_blank"><b>Ezequiel Llanos</b><small>69286142</small></a>
+                                <a href="https://wa.me/59175528487" class="rec-colab" target="_blank"><b>El Brayan (Dev)</b><small>75528487</small></a>
+                                <a href="https://wa.me/59174930457" class="rec-colab" target="_blank"><b>Cristian Pantoja</b><small>74930457</small></a>
+                                <a href="https://wa.me/59174937999" class="rec-colab" target="_blank"><b>J.Luis Gómez</b><small>74937999</small></a>
+                                <a href="https://wa.me/59178175910" class="rec-colab" target="_blank"><b>Mauricio Justiniano</b><small>78175910</small></a>
+                                <a href="https://wa.me/59162142718" class="rec-colab" target="_blank"><b>Alex Roman Ramos</b><small>62142718</small></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== AGRADECIMIENTO INFORMÁTICA Y ROBÓTICA ===== -->
+                <div class="rec-special-block agradecimiento-block">
+                    <h4>🎓 Agradecimiento a la Comunidad de Informática y Robótica</h4>
+                    <div class="rec-special-img-wrap">
+                        <img src="assets/images/Robo.png" alt="Comunidad de Informática y Robótica" class="rec-special-img" loading="lazy">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ==================== HORARIOS ==================== -->
+            <section id="view-horarios" class="view">
+                <div class="view-header">
+                    <h2>Constructor de Horarios</h2>
+                    <p class="view-subtitle">Crea tu horario académico personalizado (bloques de 45 minutos)</p>
+                </div>
+
+                <!-- Datos del estudiante para el PDF -->
+                <div class="horarios-student-info">
+                    <div class="student-info-row">
+                        <input type="text" id="nombreEstudianteInput" placeholder="👤 Nombre del estudiante" class="input-field">
+                        <input type="text" id="carreraInput"          placeholder="🎓 Carrera" class="input-field">
+                    </div>
+                </div>
+
+                <div class="horarios-controls">
+                    <input type="text" id="materiaInput"  placeholder="📚 Nombre de la materia" class="input-field">
+                    <input type="text" id="docenteInput"  placeholder="👨‍🏫 Docente (opcional)" class="input-field">
+                    
+                    <!-- Selección de días con checkboxes -->
+                    <div class="dias-selector">
+                        <label class="dias-label">📅 Días:</label>
+                        <div class="dias-checkboxes">
+                            <label class="dia-checkbox-label">
+                                <input type="checkbox" class="dias-checkbox" value="lunes"> Lun
+                            </label>
+                            <label class="dia-checkbox-label">
+                                <input type="checkbox" class="dias-checkbox" value="martes"> Mar
+                            </label>
+                            <label class="dia-checkbox-label">
+                                <input type="checkbox" class="dias-checkbox" value="miercoles"> Mié
+                            </label>
+                            <label class="dia-checkbox-label">
+                                <input type="checkbox" class="dias-checkbox" value="jueves"> Jue
+                            </label>
+                            <label class="dia-checkbox-label">
+                                <input type="checkbox" class="dias-checkbox" value="viernes"> Vie
+                            </label>
+                            <label class="dia-checkbox-label">
+                                <input type="checkbox" class="dias-checkbox" value="sabado"> Sáb
+                            </label>
+                        </div>
+                        <div class="dias-rapidos">
+                            <button type="button" class="dias-rapidos-btn" onclick="seleccionarDiasRapido('lmv')">
+                                ⚡ Lun-Mié-Vie
+                            </button>
+                            <button type="button" class="dias-rapidos-btn" onclick="seleccionarDiasRapido('mj')">
+                                ⚡ Mar-Jue
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <select id="bloqueSelect" class="input-field">
+                        <option value="">Seleccionar bloque horario</option>
+                    </select>
+                    <button class="btn-add" onclick="addToSchedule()">
+                        ➕ Agregar Materia
+                    </button>
+                </div>
+
+                <div id="horarioMensaje" style="margin-bottom: 16px; display: none;"></div>
+
+                <div class="schedule-scroll-wrapper">
+                    <div class="schedule-grid" id="scheduleGrid"></div>
+                </div>
+
+                <div class="horario-actions">
+                    <button class="btn-download-pdf" onclick="descargarHorarioPDF()">
+                        📥 Descargar PDF
+                    </button>
+                    <button class="btn-danger" style="margin-top:0;" onclick="clearSchedule()">
+                        🗑️ Limpiar Horario
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ==================== PROGRAMADORES ==================== -->
+            <section id="view-programadores" class="view">
+                <div class="view-header">
+                    <h2>💻 Programadores</h2>
+                    <p class="view-subtitle">El equipo detrás de Semillero Académico</p>
+                </div>
+
+                <!-- Grid unificado con los 3 integrantes -->
+                <div class="prog-team-grid">
+
+                    <!-- Derek Montenegro -->
+                    <div class="prog-photo-card">
+                        <div class="prog-photo-wrap">
+                            <img src="assets/images/Derek.jpg" alt="Derek Montenegro" class="prog-photo">
+                            <div class="prog-photo-badge prog-badge-creator">Creador</div>
+                        </div>
+                        <div class="prog-photo-info">
+                            <h3 class="prog-nombre">Derek Montenegro<br><small>Niño de Guzmán</small></h3>
+                            <p class="prog-rol">⚙️ Desarrollador Principal</p>
+                            <p class="prog-carrera">🎓 Redes y Telecomunicaciones · FICCT</p>
+                            <p class="prog-desc">Arquitecto y creador principal del proyecto. Desarrolló la estructura completa, los simuladores de examen, el constructor de horarios PDF y la interfaz visual.</p>
+                            <div class="prog-stack">
+                                <span class="stack-tag">HTML</span>
+                                <span class="stack-tag">CSS</span>
+                                <span class="stack-tag">JavaScript</span>
+                                <span class="stack-tag">jsPDF</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cristopher Carballo -->
+                    <div class="prog-photo-card">
+                        <div class="prog-photo-wrap">
+                            <img src="assets/images/Cris.jpg" alt="Cristopher Carballo" class="prog-photo">
+                            <div class="prog-photo-badge prog-badge-colab">Colaborador</div>
+                        </div>
+                        <div class="prog-photo-info">
+                            <h3 class="prog-nombre">Cristopher Naid<br><small>Carballo López</small></h3>
+                            <p class="prog-rol">🔧 Colaborador Directo</p>
+                            <p class="prog-carrera">🎓 Ingeniería en Sistemas · FICCT</p>
+                            <p class="prog-desc">Colaboró activamente en el desarrollo técnico y estructural del proyecto, aportando en la implementación de funcionalidades y soporte técnico.</p>
+                            <div class="prog-stack">
+                                <span class="stack-tag">Desarrollo</span>
+                                <span class="stack-tag">Testing</span>
+                                <span class="stack-tag">Soporte</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Azurduy Zambrana -->
+                    <div class="prog-photo-card">
+                        <div class="prog-photo-wrap">
+                            <img src="assets/images/Azurduy1.jpg" alt="Azurduy Zambrana" class="prog-photo">
+                            <div class="prog-photo-badge prog-badge-acad">Académico</div>
+                        </div>
+                        <div class="prog-photo-info">
+                            <h3 class="prog-nombre">Azurduy<br><small>Zambrana</small></h3>
+                            <p class="prog-rol">📖 Colaborador Académico</p>
+                            <p class="prog-carrera">🎓 Ingeniería en Sistemas · FICCT</p>
+                            <p class="prog-desc">Aportó material académico, recursos de estudio, documentación y apoyo teórico para enriquecer la plataforma con contenido de calidad.</p>
+                            <div class="prog-stack">
+                                <span class="stack-tag">Material</span>
+                                <span class="stack-tag">Contenido</span>
+                                <span class="stack-tag">Documentación</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Patricia Rodríguez -->
+                    <div class="prog-photo-card">
+                        <div class="prog-photo-wrap">
+                            <img src="assets/images/patricia.jpg" alt="Patricia Rodríguez" class="prog-photo">
+                            <div class="prog-photo-badge prog-badge-design">Diseñadora</div>
+                        </div>
+                        <div class="prog-photo-info">
+                            <h3 class="prog-nombre">Patricia Rodríguez<br><small>Ramírez</small></h3>
+                            <p class="prog-rol">🎨 Diseñadora Gráfica</p>
+                            <p class="prog-carrera">🎓 Ingeniería en Sistemas · FICCT</p>
+                            <p class="prog-desc">Contribuyó al diseño visual de la página, aportando en la identidad gráfica, maquetación y experiencia de usuario de la plataforma.</p>
+                            <div class="prog-stack">
+                                <span class="stack-tag">Diseño</span>
+                                <span class="stack-tag">UI/UX</span>
+                                <span class="stack-tag">Gráfica</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- /prog-team-grid -->
+
+                <div class="prog-proyecto-info">
+                    <div class="prog-proyecto-header">
+                        <span class="prog-icon-big">🌱</span>
+                        <div>
+                            <h4>Sobre el Proyecto</h4>
+                            <p>Semillero Académico es una plataforma estudiantil sin fines de lucro creada para apoyar a los estudiantes de la FICCT. Incluye simuladores de examen con KaTeX, constructor de horarios PDF, perfiles de docentes y recursos por semestre.</p>
+                        </div>
+                    </div>
+                    <div class="prog-stats-row">
+                        <div class="prog-stat"><span class="prog-stat-num">3</span><span class="prog-stat-label">Simuladores</span></div>
+                        <div class="prog-stat"><span class="prog-stat-num">20+</span><span class="prog-stat-label">Preguntas KaTeX</span></div>
+                        <div class="prog-stat"><span class="prog-stat-num">2026</span><span class="prog-stat-label">Gestión</span></div>
+                        <div class="prog-stat"><span class="prog-stat-num">100%</span><span class="prog-stat-label">Gratuito</span></div>
+                    </div>
+                </div>
+            </section>
+        </div><!-- /page-wrapper -->
+    </main>
+
+    <!-- ══ SECCIONES DINÁMICAS: METAS+PREGUNTAS, AUXILIARES ════ -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const wrapper = document.querySelector('.page-wrapper');
+        if (!wrapper) return;
+
+        /* ══════════════════════════════════════════════════════════
+         *  SECCIÓN UNIFICADA: METAS Y PREGUNTAS FRECUENTES
+         * ══════════════════════════════════════════════════════════ */
+        const metasHTML = `
+        <section id="view-metas" class="view">
+            <div class="view-header">
+                <h2>🎯 Metas y Preguntas</h2>
+                <p class="view-subtitle">Objetivos del proyecto y preguntas frecuentes</p>
+            </div>
+
+            <!-- Objetivos -->
+            <div class="metas-block">
+                <div class="metas-block-header">
+                    <span class="metas-icon">🚀</span>
+                    <h3>Objetivos de Semillero Académico</h3>
+                </div>
+                <div class="metas-goals-grid">
+                    <div class="metas-goal-card"><div class="metas-goal-icon">📚</div><h4>Centralizar Recursos</h4><p>Reunir en un solo lugar materiales, docentes y horarios para facilitar el acceso a la información académica de la FICCT.</p></div>
+                    <div class="metas-goal-card"><div class="metas-goal-icon">🧪</div><h4>Simuladores de Examen</h4><p>Ofrecer simuladores interactivos con preguntas reales para que los estudiantes puedan prepararse antes de sus parciales.</p></div>
+                    <div class="metas-goal-card"><div class="metas-goal-icon">📅</div><h4>Constructor de Horarios</h4><p>Permitir armar horarios personalizados con descarga en PDF, adaptados a la carga académica de cada semestre.</p></div>
+                    <div class="metas-goal-card"><div class="metas-goal-icon">🌱</div><h4>Crecimiento Continuo</h4><p>Expandir la plataforma con más semestres, materias y docentes según la demanda y el aporte de la comunidad estudiantil.</p></div>
+                    <div class="metas-goal-card"><div class="metas-goal-icon">🤝</div><h4>Comunidad Estudiantil</h4><p>Fomentar la colaboración entre estudiantes compartiendo recomendaciones, consejos y recursos de calidad.</p></div>
+                    <div class="metas-goal-card"><div class="metas-goal-icon">🆓</div><h4>100% Gratuito</h4><p>Mantener la plataforma completamente libre de costos, publicidad y barreras de acceso para todos los estudiantes.</p></div>
+                </div>
+            </div>
+
+            <!-- Separador -->
+            <div style="margin:40px 0 0;border-top:1px solid var(--border);padding-top:32px;">
+                <div class="metas-block-header">
+                    <span class="metas-icon">❓</span>
+                    <h3>Preguntas Frecuentes</h3>
+                </div>
+                <div class="faq-list" id="faqList">
+                    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>¿Qué es Semillero Académico?</span><span class="faq-arrow">›</span></button><div class="faq-answer"><p>Es una plataforma estudiantil sin fines de lucro creada por y para estudiantes de la FICCT. Centraliza recursos académicos como simuladores de examen, perfiles de docentes, horarios y recomendaciones.</p></div></div>
+                    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>¿Es gratuita la plataforma?</span><span class="faq-arrow">›</span></button><div class="faq-answer"><p>Sí, 100% gratuita. No tiene publicidad, no requiere registro y no tiene ningún costo. Es un proyecto estudiantil voluntario.</p></div></div>
+                    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>¿Cómo puedo colaborar con el proyecto?</span><span class="faq-arrow">›</span></button><div class="faq-answer"><p>Puedes contactar al equipo de programadores directamente. Aceptamos aportes de material académico, correcciones de preguntas en los simuladores, y datos de docentes o semestres que aún no estén en la plataforma.</p></div></div>
+                    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>¿Los simuladores tienen preguntas reales de exámenes?</span><span class="faq-arrow">›</span></button><div class="faq-answer"><p>Sí, las preguntas provienen de exámenes anteriores recopilados y aportados por estudiantes y colaboradores de la facultad. Las fórmulas matemáticas se renderizan con KaTeX para mayor fidelidad.</p></div></div>
+                    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>¿Para qué semestres está disponible?</span><span class="faq-arrow">›</span></button><div class="faq-answer"><p>Actualmente cubre los principales semestres de Ingeniería en Sistemas y Redes. El contenido se amplía con el tiempo gracias a los aportes de la comunidad.</p></div></div>
+                    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>¿Puedo descargar mi horario en PDF?</span><span class="faq-arrow">›</span></button><div class="faq-answer"><p>Sí. En la sección "Horarios" puedes armar tu horario y descargarlo en formato PDF de alta calidad listo para imprimir.</p></div></div>
+                    <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)"><span>¿La plataforma funciona en el celular?</span><span class="faq-arrow">›</span></button><div class="faq-answer"><p>Sí, está completamente adaptada para dispositivos móviles y tablets. Puedes usarla desde cualquier navegador moderno.</p></div></div>
+                </div>
+            </div>
+        </section>`;
+        wrapper.insertAdjacentHTML('beforeend', metasHTML);
+
+        /* ══════════════════════════════════════════════════════════
+         *  SECCIÓN: AUXILIARES Y VOLUNTARIOS — Con filtros
+         * ══════════════════════════════════════════════════════════ */
+        const auxHTML = `
+        <section id="view-auxiliares" class="view">
+            <div class="view-header">
+                <h2>🤝 Auxiliares y Voluntarios</h2>
+                <p class="view-subtitle">Quienes apoyan la formación académica de la comunidad</p>
+            </div>
+
+            <!-- Filtros -->
+            <div class="aux-filters" id="auxFilters">
+                <button class="aux-filter-btn aux-filter-active" data-filter="todos" onclick="filterAux('todos',this)">Todos</button>
+                <button class="aux-filter-btn" data-filter="oficial" onclick="filterAux('oficial',this)">Oficiales</button>
+                <button class="aux-filter-btn" data-filter="voluntario" onclick="filterAux('voluntario',this)">Voluntarios</button>
+            </div>
+
+            <div class="aux-grid" id="auxGrid">
+
+                <!-- ═══ Maddox Taborga ═══ -->
+                <div class="aux-card" data-roles="oficial,voluntario">
+                    <div class="aux-img-top">
+                        <img src="assets/images/maddox.jpg" alt="Maddox Taborga" class="aux-photo-top">
+                        <div class="aux-badges-overlay">
+                            <span class="aux-badge aux-badge-oficial">Auxiliar Oficial</span>
+                            <span class="aux-badge aux-badge-vol">Voluntario</span>
+                        </div>
+                    </div>
+                    <div class="aux-body">
+                        <h3 class="aux-name">Maddox Taborga</h3>
+                        <p class="aux-career">🎓 Ingeniería en Sistemas</p>
+                        <p class="aux-desc">Auxiliar oficial de Cálculo I y voluntario en múltiples materias. Apoyo integral en ciencias exactas y optimización.</p>
+                        <div class="aux-materias">
+                            <span class="aux-materia-tag">Cálculo I</span>
+                            <span class="aux-materia-tag">Estructuras Discretas</span>
+                            <span class="aux-materia-tag">Álgebra Lineal</span>
+                            <span class="aux-materia-tag">IO1</span>
+                            <span class="aux-materia-tag">IO2</span>
+                        </div>
+                        <div class="aux-contact-row">
+                            <a href="tel:+59167834823" class="aux-phone-link">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.97-1.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                +591 67834823
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ Diego Iglesias Godoy ═══ -->
+                <div class="aux-card" data-roles="oficial,voluntario">
+                    <div class="aux-img-top">
+                        <img src="assets/images/Diego.jpg" alt="Diego Iglesias Godoy" class="aux-photo-top">
+                        <div class="aux-badges-overlay">
+                            <span class="aux-badge aux-badge-oficial">Auxiliar Oficial</span>
+                            <span class="aux-badge aux-badge-vol">Voluntario</span>
+                        </div>
+                    </div>
+                    <div class="aux-body">
+                        <h3 class="aux-name">Diego Iglesias Godoy</h3>
+                        <p class="aux-career">🎓 Ingeniería en Sistemas</p>
+                        <p class="aux-desc">Auxiliar oficial con sólido dominio en Física y Cálculo. Apoya a estudiantes en fundamentos científicos del programa.</p>
+                        <div class="aux-materias">
+                            <span class="aux-materia-tag">Física 1</span>
+                            <span class="aux-materia-tag">Física 2</span>
+                            <span class="aux-materia-tag">Física 3</span>
+                            <span class="aux-materia-tag">Cálculo 1</span>
+                        </div>
+                        <div class="aux-contact-row">
+                            <a href="tel:+59173159598" class="aux-phone-link">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.97-1.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                +591 73159598
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ Cristopher Naid Carballo ═══ -->
+                <div class="aux-card" data-roles="voluntario">
+                    <div class="aux-img-top">
+                        <img src="assets/images/Cris.jpg" alt="Cristopher Naid Carballo" class="aux-photo-top">
+                        <div class="aux-badges-overlay">
+                            <span class="aux-badge aux-badge-vol">Auxiliar Voluntario</span>
+                        </div>
+                    </div>
+                    <div class="aux-body">
+                        <h3 class="aux-name">Cristopher Naid Carballo</h3>
+                        <p class="aux-career">🎓 Ingeniería en Sistemas</p>
+                        <p class="aux-desc">Voluntario apasionado con experiencia en lógica matemática y estructuras discretas. Colaborador activo del semillero.</p>
+                        <div class="aux-materias">
+                            <span class="aux-materia-tag">Estructuras Discretas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ Patricia Rodríguez Ramírez ═══ -->
+                <div class="aux-card" data-roles="voluntario">
+                    <div class="aux-img-top">
+                        <img src="assets/images/patricia.jpg" alt="Patricia Rodríguez Ramírez" class="aux-photo-top">
+                        <div class="aux-badges-overlay">
+                            <span class="aux-badge aux-badge-vol">Auxiliar Voluntaria</span>
+                        </div>
+                    </div>
+                    <div class="aux-body">
+                        <h3 class="aux-name">Patricia Rodríguez Ramírez</h3>
+                        <p class="aux-career">🎓 Ingeniería en Sistemas</p>
+                        <p class="aux-desc">Voluntaria especializada en Ecuaciones Diferenciales. Brinda apoyo claro y estructurado en los temas más exigentes del programa.</p>
+                        <div class="aux-materias">
+                            <span class="aux-materia-tag">Ecuaciones Diferenciales</span>
+                        </div>
+                        <div class="aux-contact-row">
+                            <a href="tel:+59163426247" class="aux-phone-link">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.97-1.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                +591 63426247
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ Kleyder Leonardo Ribera Machado ═══ -->
+                <div class="aux-card" data-roles="voluntario">
+                    <div class="aux-img-top">
+                        <img src="assets/images/keyler.jpg" alt="Kleyder Ribera Machado" class="aux-photo-top">
+                        <div class="aux-badges-overlay">
+                            <span class="aux-badge aux-badge-vol">Auxiliar Voluntario</span>
+                        </div>
+                    </div>
+                    <div class="aux-body">
+                        <h3 class="aux-name">Kleyder Leonardo Ribera Machado</h3>
+                        <p class="aux-career">🎓 Ing. Redes y Telecomunicaciones</p>
+                        <p class="aux-desc">Voluntario en Introducción a la Informática con docentes Zuna y Contreras. Guía a los nuevos estudiantes en sus primeros pasos.</p>
+                        <div class="aux-materias">
+                            <span class="aux-materia-tag">Intro. a la Informática</span>
+                        </div>
+                        <div class="aux-contact-row">
+                            <a href="tel:+59175374121" class="aux-phone-link">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.97-1.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                +591 75374121
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ Alejandro Ortega Rodríguez ═══ -->
+                <div class="aux-card" data-roles="voluntario">
+                    <div class="aux-img-top">
+                        <img src="assets/images/Alejandro.jpg" alt="Alejandro Ortega Rodríguez" class="aux-photo-top">
+                        <div class="aux-badges-overlay">
+                            <span class="aux-badge aux-badge-vol">Auxiliar Voluntario</span>
+                        </div>
+                    </div>
+                    <div class="aux-body">
+                        <h3 class="aux-name">Alejandro Ortega Rodríguez</h3>
+                        <p class="aux-career">🎓 Ingeniería Informática</p>
+                        <p class="aux-desc">Voluntario apasionado con experiencia en Estructuras de Datos. Apoya a estudiantes con explicaciones claras y ejercicios prácticos orientados al examen.</p>
+                        <div class="aux-materias">
+                            <span class="aux-materia-tag">Estructuras de Datos 1</span>
+                        </div>
+                        <div class="aux-contact-row">
+                            <a href="https://wa.me/59169167054" target="_blank" class="aux-phone-link aux-wa-link">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                +591 69167054 · WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /aux-grid -->
+        </section>`;
+        wrapper.insertAdjacentHTML('beforeend', auxHTML);
+    });
+
+    /* ── Toggle FAQ ── */
+    function toggleFaq(btn) {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('faq-open');
+        document.querySelectorAll('.faq-item.faq-open').forEach(el => {
+            el.classList.remove('faq-open');
+            el.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+        if (!isOpen) { item.classList.add('faq-open'); answer.style.maxHeight = answer.scrollHeight + 'px'; }
+    }
+
+    /* ── Filtro Auxiliares ── */
+    function filterAux(filter, btn) {
+        document.querySelectorAll('.aux-filter-btn').forEach(b => b.classList.remove('aux-filter-active'));
+        btn.classList.add('aux-filter-active');
+        document.querySelectorAll('.aux-card').forEach(card => {
+            const roles = card.dataset.roles || '';
+            if (filter === 'todos') { card.style.display = ''; }
+            else { card.style.display = roles.includes(filter) ? '' : 'none'; }
+        });
+    }
+
+    /* ── Toggle detalles auxiliar ── */
+    function toggleAuxDetails(btn) {
+        const card = btn.closest('.aux-card');
+        const details = card.querySelector('.aux-details');
+        const isOpen = card.classList.contains('aux-open');
+        /* Cerrar todos */
+        document.querySelectorAll('.aux-card.aux-open').forEach(c => {
+            c.classList.remove('aux-open');
+            c.querySelector('.aux-details').style.maxHeight = '0';
+            c.querySelector('.aux-details-toggle span:first-child').textContent = 'Ver detalles';
+        });
+        if (!isOpen) {
+            card.classList.add('aux-open');
+            details.style.maxHeight = details.scrollHeight + 'px';
+            btn.querySelector('span:first-child').textContent = 'Ocultar detalles';
+        }
+    }
+    </script>
+
+    <!-- ── FOOTER ────────────────────────────────────────────────── -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                Semillero Académico · FICCT
+            </div>
+            <div class="footer-info">
+                <small>Proyecto estudiantil sin fines de lucro · Gestión 2026</small><br>
+                <small>Desarrollado por estudiantes para estudiantes</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ── MODALES ──────────────────────────────────────────────── -->
+
+    <!-- Modal docentes -->
+    <div class="modal" id="modalDocentes">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <div class="docentes-list" id="docentesList"></div>
+        </div>
+    </div>
+
+    <!-- Modal perfil docente -->
+    <div class="modal" id="modalPerfil">
+        <div class="modal-content perfil-modal">
+            <button class="modal-close" onclick="closeModalPerfil()">&times;</button>
+
+            <div class="perfil-header">
+                <img id="perfilFoto" src="" alt="Docente" class="perfil-foto">
+                <div class="perfil-info">
+                    <h3 id="perfilNombre"></h3>
+                    <p id="perfilMateria" class="perfil-materia"></p>
+                </div>
+                <button class="stats-toggle-btn" id="statsToggleBtn"
+                        onclick="toggleStatsPanel()"
+                        title="Ver estadísticas"
+                        aria-expanded="false"
+                        aria-controls="statsPanel">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Panel de estadísticas colapsable -->
+            <div class="stats-panel-wrapper" id="statsPanel" aria-hidden="true">
+                <div class="stats-panel-inner">
+                    <div class="perfil-stats">
+                        <div class="stats-body">
+                            <div class="stats-chart">
+                                <canvas id="statsChart"></canvas>
+                            </div>
+                            <div class="stats-legend">
+                                <div class="legend-item approved">
+                                    <span class="legend-dot"></span>
+                                    <div class="legend-text">
+                                        <span class="legend-label">Aprobados</span>
+                                        <span class="legend-value" id="statsAprobados">0 (0%)</span>
+                                    </div>
+                                </div>
+                                <div class="legend-item failed">
+                                    <span class="legend-dot"></span>
+                                    <div class="legend-text">
+                                        <span class="legend-label">Reprobados</span>
+                                        <span class="legend-value" id="statsReprobados">0 (0%)</span>
+                                    </div>
+                                </div>
+                                <div class="legend-item retry">
+                                    <span class="legend-dot"></span>
+                                    <div class="legend-text">
+                                        <span class="legend-label">Repechaje</span>
+                                        <span class="legend-value" id="statsRepechaje">0 (0%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="perfil-ponderacion" id="ponderacionSection" style="display:none;">
+                <h4>⚖️ Ponderación de Calificaciones</h4>
+                <div class="ponderacion-grid">
+                    <div class="ponderacion-item">
+                        <span class="ponderacion-label">📝 Prácticos</span>
+                        <span class="ponderacion-valor" id="pondPracticos">0%</span>
+                    </div>
+                    <div class="ponderacion-item">
+                        <span class="ponderacion-label">📄 Primer Examen</span>
+                        <span class="ponderacion-valor" id="pondPrimerExamen">0%</span>
+                    </div>
+                    <div class="ponderacion-item">
+                        <span class="ponderacion-label">📄 Segundo Examen</span>
+                        <span class="ponderacion-valor" id="pondSegundoExamen">0%</span>
+                    </div>
+                    <div class="ponderacion-item">
+                        <span class="ponderacion-label">📄 Tercer Examen</span>
+                        <span class="ponderacion-valor" id="pondTercerExamen">0%</span>
+                    </div>
+                </div>
+            </div>
+                </div> <!-- /stats-panel-inner -->
+            </div> <!-- /stats-panel-wrapper -->
+
+            <div class="perfil-recursos">
+                <button class="recurso-btn modelos-btn" onclick="mostrarModelosExamenes()">
+                    <span>📄</span> Modelos de Exámenes
+                </button>
+                <button class="recurso-btn material-btn" onclick="openRecursos('material')">
+                    <span>📚</span> Material Académico
+                </button>
+                <button class="recurso-btn simulador-btn" onclick="mostrarSimulador()">
+                    <span>🎯</span> Simulador de Examen
+                </button>
+            </div>
+
+            <div class="parciales-selector hidden" id="modelosParcialesSelector">
+                <h4>📄 Selecciona el Parcial (Modelos)</h4>
+                <div class="parciales-grid">
+                    <button class="parcial-btn" onclick="descargarModelo('parcial1')">
+                        <span class="parcial-number">1°</span><span>Primer Parcial</span>
+                    </button>
+                    <button class="parcial-btn" onclick="descargarModelo('parcial2')">
+                        <span class="parcial-number">2°</span><span>Segundo Parcial</span>
+                    </button>
+                    <button class="parcial-btn" onclick="descargarModelo('parcial3')">
+                        <span class="parcial-number">3°</span><span>Tercer Parcial</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="parciales-selector hidden" id="simuladorParcialesSelector">
+                <h4>🎯 Selecciona el Parcial (Simulador)</h4>
+                <div class="parciales-grid">
+                    <button class="parcial-btn" onclick="iniciarSimulador('parcial1')">
+                        <span class="parcial-number">1°</span><span>Primer Parcial</span>
+                    </button>
+                    <button class="parcial-btn" onclick="iniciarSimulador('parcial2')">
+                        <span class="parcial-number">2°</span><span>Segundo Parcial</span>
+                    </button>
+                    <button class="parcial-btn" onclick="iniciarSimulador('parcial3')">
+                        <span class="parcial-number">3°</span><span>Tercer Parcial</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="creditos-autor" id="estudianteInfo" style="display:none;">
+                <div class="creditos-divider"></div>
+                <h4 class="creditos-titulo">Material académico proporcionado por:</h4>
+                <div class="creditos-card">
+                    <div class="creditos-header">
+                        <h5 id="estudianteNombre" class="creditos-nombre"></h5>
+                    </div>
+                    <div class="creditos-contacto">
+                        <div class="creditos-avatar-container">
+                            <img id="estudianteFoto" src="" alt="Colaborador" class="creditos-avatar">
+                        </div>
+                        <div class="creditos-info">
+                            <p id="estudianteCarrera" class="creditos-carrera"></p>
+                            <div class="creditos-telefono-container" id="estudianteTelefono" style="display:none;">
+                                <span class="whatsapp-icon">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                    </svg>
+                                </span>
+                                <a id="estudianteTelefonoLink" href="" class="creditos-telefono-link"></a>
+                            </div>
+                            <div class="creditos-redes" id="estudianteRedes"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comentarios-section">
+                    <div class="comentarios-divider"></div>
+                    <h4 class="comentarios-titulo">💬 Comentarios de la Materia</h4>
+                    <div class="comentarios-card">
+                        <div id="comentarioDisplay" class="comentario-display" style="display:none;"></div>
+                        <textarea id="comentarioTexto" class="comentario-input"
+                            placeholder="Escribe tu comentario sobre la materia, el docente o el material académico..."
+                            rows="4"></textarea>
+                        <div class="comentarios-actions" id="comentariosActions">
+                            <button class="btn-comentario" onclick="guardarComentario()">
+                                ✉ Enviar Comentario
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal simulador (pantalla completa) -->
+    <div class="modal modal-fullscreen" id="modalSimulador">
+        <div class="simulador-container">
+            <div class="simulador-header">
+                <div class="simulador-info-top">
+                    <h3 id="simuladorTitulo"></h3>
+                    <button class="btn-cerrar-simulador" onclick="cerrarSimulador()">✕ Salir</button>
+                </div>
+                <div class="simulador-progreso">
+                    <div class="progreso-barra">
+                        <div class="progreso-fill" id="progresoFill"></div>
+                    </div>
+                    <div class="progreso-texto">
+                        <span id="preguntaActualNum">1</span> / <span id="preguntasTotales">10</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="simulador-body">
+                <div class="pregunta-card">
+                    <h4 class="pregunta-numero" id="preguntaNumero">Pregunta 1</h4>
+                    <p class="pregunta-texto" id="preguntaTexto"></p>
+                    <div class="opciones-container" id="opcionesContainer"></div>
+                </div>
+            </div>
+
+            <div class="simulador-footer">
+                <button class="btn-nav-sim" id="btnAnterior" onclick="anteriorPregunta()" disabled>← Anterior</button>
+                <button class="btn-nav-sim btn-siguiente" id="btnSiguiente" onclick="siguientePregunta()">Siguiente →</button>
+                <button class="btn-nav-sim btn-finalizar hidden" id="btnFinalizar" onclick="finalizarSimulador()">✓ Finalizar Examen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal resultados -->
+    <div class="modal" id="modalResultados">
+        <div class="modal-content resultados-modal">
+            <button class="modal-close" onclick="cerrarResultados()">&times;</button>
+            <div class="resultados-header">
+                <h2>📊 Resultados del Simulador</h2>
+                <p id="resultadoDocente"></p>
+            </div>
+            <div class="resultados-score">
+                <div class="score-circle">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="score-bg"       cx="60" cy="60" r="54"/>
+                        <circle class="score-progress" id="scoreCircle" cx="60" cy="60" r="54"/>
+                    </svg>
+                    <div class="score-text">
+                        <span class="score-value" id="scoreValue">0</span>
+                        <span class="score-label">puntos</span>
+                    </div>
+                </div>
+            </div>
+            <div class="resultados-stats">
+                <div class="resultado-item correctas">
+                    <span class="resultado-icon">✓</span>
+                    <span class="resultado-label">Correctas</span>
+                    <span class="resultado-valor" id="resultadoCorrectas">0</span>
+                </div>
+                <div class="resultado-item incorrectas">
+                    <span class="resultado-icon">✗</span>
+                    <span class="resultado-label">Incorrectas</span>
+                    <span class="resultado-valor" id="resultadoIncorrectas">0</span>
+                </div>
+                <div class="resultado-item sin-responder">
+                    <span class="resultado-icon">○</span>
+                    <span class="resultado-label">Sin responder</span>
+                    <span class="resultado-valor" id="resultadoSinResponder">0</span>
+                </div>
+            </div>
+            <div class="resultados-mensaje" id="resultadoMensaje"></div>
+            <div class="resultados-acciones">
+                <button class="btn-primary"   onclick="reiniciarSimulador()">↻ Repetir Simulador</button>
+                <button class="btn-secondary" onclick="volverAPerfil()">← Volver al Perfil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── SIMULADOR OVERLAY (IFRAME) ────────────────────────── -->
+    <div class="sim-overlay" id="simOverlay">
+        <div class="sim-overlay-bar">
+            <h3 id="simOverlayTitle">Simulador de Examen</h3>
+            <button class="btn-sim-exit" onclick="closeSimuladorOverlay()">✕ Salir</button>
+        </div>
+        <iframe id="simOverlayIframe" src="" allow="fullscreen" loading="lazy"></iframe>
+    </div>
+
+    <!-- ── SCRIPTS ────────────────────────────────────────────── -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        // ── Mobile nav ─────────────────────────────────────────
+        const menuToggle  = document.getElementById('menuToggle');
+        const mobileNav   = document.getElementById('mobileNav');
+        const mobileClose = document.getElementById('mobileNavClose');
+        const overlay     = document.getElementById('overlay');
+
+        menuToggle.addEventListener('click', () => {
+            mobileNav.classList.add('open');
+            overlay.classList.add('active');
+        });
+        function closeMobileNav() {
+            mobileNav.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+        mobileClose.addEventListener('click', closeMobileNav);
+        overlay.addEventListener('click', () => {
+            closeMobileNav();
+            if (typeof closeModal === 'function') closeModal();
+            if (typeof closeModalPerfil === 'function') closeModalPerfil();
+        });
+
+        // ── TEMA (dark/light) ───────────────────────────────────
+        function initTheme() {
+            const saved = localStorage.getItem('semillero-theme') || 'dark';
+            applyTheme(saved);
+        }
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('semillero-theme', theme);
+            const btn = document.getElementById('themeToggle');
+            const lbl = document.getElementById('mobileThemeLabel');
+            if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+            if (lbl) lbl.textContent = theme === 'dark' ? '🌙 Modo oscuro activo' : '☀️ Modo día activo';
+            // Propagar tema al iframe del simulador
+            const fr = document.getElementById('simOverlayIframe');
+            if (fr && fr.contentWindow) {
+                try { fr.contentWindow.postMessage({type:'theme', value:theme}, '*'); } catch(e){}
+            }
+        }
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            applyTheme(cur === 'dark' ? 'light' : 'dark');
+        }
+        // Aplicar tema antes de renderizar para evitar flash
+        (function() { applyTheme(localStorage.getItem('semillero-theme') || 'dark'); })();
+
+        // ── SIMULADOR OVERLAY (IFRAME) ──────────────────────────
+        function openSimuladorOverlay(url, titulo) {
+            const ov = document.getElementById('simOverlay');
+            const fr = document.getElementById('simOverlayIframe');
+            const ti = document.getElementById('simOverlayTitle');
+            if (!ov || !fr) { window.open(url, '_blank'); return; }
+            if (ti) ti.textContent = titulo || 'Simulador';
+            fr.src = url;
+            ov.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            // Enviar tema al iframe cuando cargue
+            fr.onload = function() {
+                const t = localStorage.getItem('semillero-theme') || 'dark';
+                try { fr.contentWindow.postMessage({type:'theme', value:t}, '*'); } catch(e){}
+            };
+        }
+        function closeSimuladorOverlay() {
+            const ov = document.getElementById('simOverlay');
+            const fr = document.getElementById('simOverlayIframe');
+            if (ov) ov.classList.remove('active');
+            if (fr) fr.src = '';
+            document.body.style.overflow = '';
+        }
+    </script>
+
+    <!-- Glitch overlay for Docentes animation -->
+    <div id="glitchOverlay" class="glitch-overlay"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/recomendaciones.js"></script>
+    <script src="js/semillita.js"></script>
+
+
+    <!-- ══ HERO — Sistema Día/Noche: Partículas + Marco + Imagen ══ -->
+    <script>
+    (function () {
+        'use strict';
+
+        /* ─────────────────────────────────────────────────────────────
+           1. PARTÍCULAS EN CANVAS (exterior del marco)
+        ───────────────────────────────────────────────────────────── */
+        const canvas = document.getElementById('heroParticles');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        /* Paletas según tema */
+        const PALETTE = {
+            dark: [
+                'rgba(172,225,175,{a})',
+                'rgba(134,239,172,{a})',
+                'rgba(255,182,193,{a})',
+                'rgba(255,160,170,{a})',
+                'rgba(198,235,198,{a})',
+                'rgba(255,218,225,{a})',
+            ],
+            light: [
+                'rgba(255,182,193,{a})',
+                'rgba(255,160,170,{a})',
+                'rgba(172,225,175,{a})',
+                'rgba(144,210,144,{a})',
+                'rgba(255,240,200,{a})',
+                'rgba(200,230,255,{a})',
+            ],
+        };
+
+        function isDark() { return document.documentElement.getAttribute('data-theme') !== 'light'; }
+        function randRange(a, b) { return a + Math.random() * (b - a); }
+
+        let W, H, CX, CY, RADIUS;
+        const particles = [];
+        const MAX_P = 42;
+
+        function resize() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            W = rect.width  || 420;
+            H = rect.height || 420;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width  = W * dpr;
+            canvas.height = H * dpr;
+            ctx.scale(dpr, dpr);
+            CX = W / 2;
+            CY = H / 2;
+            RADIUS = Math.min(W, H) * 0.40;
+        }
+
+        function createParticle() {
+            const colors  = isDark() ? PALETTE.dark : PALETTE.light;
+            const angle   = Math.random() * Math.PI * 2;
+            const dist    = RADIUS * randRange(0.50, 1.15);
+            const colorT  = colors[Math.floor(Math.random() * colors.length)];
+            const alphaMax = isDark() ? randRange(0.30, 0.60) : randRange(0.22, 0.50);
+            return {
+                x:         CX + Math.cos(angle) * dist,
+                y:         CY + Math.sin(angle) * dist,
+                r:         randRange(3, 9),
+                vx:        randRange(-0.30, 0.30),
+                vy:        randRange(-0.58, -0.14),
+                life:      0,
+                phase:     Math.random() * Math.PI * 2,
+                speed:     randRange(0.004, 0.010),
+                colorT,
+                maxAlpha:  alphaMax,
+                wobble:    randRange(0.008, 0.024),
+                wobbleAmp: randRange(0.5, 1.9),
+            };
+        }
+
+        function init() {
+            particles.length = 0;
+            for (let i = 0; i < MAX_P; i++) {
+                const p = createParticle();
+                p.life  = Math.random();
+                particles.push(p);
+            }
+        }
+
+        let raf, lastT = 0;
+
+        function draw(ts) {
+            raf = requestAnimationFrame(draw);
+            if (ts - lastT < 15) return;
+            lastT = ts;
+            ctx.clearRect(0, 0, W, H);
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.life += p.speed;
+                if (p.life > 1) {
+                    const np = createParticle();
+                    np.life  = 0;
+                    particles[i] = np;
+                    continue;
+                }
+                p.x += p.vx + Math.sin(p.life * Math.PI * 3 + p.phase) * p.wobble * p.wobbleAmp;
+                p.y += p.vy;
+                const lifeAlpha = p.life < 0.5 ? p.life * 2 : (1 - p.life) * 2;
+                const alpha     = lifeAlpha * p.maxAlpha;
+                const color     = p.colorT.replace('{a}', alpha.toFixed(3));
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        /* ─────────────────────────────────────────────────────────────
+           2. PARTÍCULAS INTERNAS DEL MARCO (spans CSS)
+        ───────────────────────────────────────────────────────────── */
+        function buildFrameParticles() {
+            const container = document.getElementById('heroFrameParticles');
+            if (!container) return;
+            container.innerHTML = '';
+            const COUNT = 10;
+            const darkP  = ['#86efac','#a7f3d0','#fda4af','#fecdd3','#6ee7b7'];
+            const lightP = ['#fda4af','#fbcfe8','#86efac','#fde68a','#a5f3fc'];
+            const pal    = isDark() ? darkP : lightP;
+            for (let i = 0; i < COUNT; i++) {
+                const span  = document.createElement('span');
+                span.className = 'hfp';
+                const size  = 4 + Math.random() * 7;
+                const left  = 5 + Math.random() * 88;
+                const top   = 5 + Math.random() * 80;
+                const dur   = 3 + Math.random() * 4;
+                const delay = -(Math.random() * dur);
+                const color = pal[Math.floor(Math.random() * pal.length)];
+                const alpha = isDark() ? 0.55 : 0.40;
+                span.style.cssText = [
+                    'width:' + size + 'px',
+                    'height:' + size + 'px',
+                    'left:' + left + '%',
+                    'top:' + top + '%',
+                    'background:' + color,
+                    'opacity:' + alpha,
+                    '--dur:' + dur + 's',
+                    '--delay:' + delay + 's',
+                ].join(';');
+                container.appendChild(span);
+            }
+        }
+
+        /* ─────────────────────────────────────────────────────────────
+           3. HOOKEAMOS applyTheme PARA REGENERAR PARTÍCULAS
+        ───────────────────────────────────────────────────────────── */
+        const _origApply = window.applyTheme;
+        window.applyTheme = function(theme) {
+            if (_origApply) _origApply(theme);
+            setTimeout(buildFrameParticles, 60);
+        };
+
+        /* ─────────────────────────────────────────────────────────────
+           4. CICLO DE VIDA
+        ───────────────────────────────────────────────────────────── */
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) cancelAnimationFrame(raf);
+            else { lastT = 0; raf = requestAnimationFrame(draw); }
+        });
+
+        const observer = new MutationObserver(() => {
+            const section = document.getElementById('view-inicio');
+            if (section && section.classList.contains('active')) {
+                if (!raf) { lastT = 0; raf = requestAnimationFrame(draw); }
+            } else {
+                cancelAnimationFrame(raf);
+                raf = null;
+            }
+        });
+        const target = document.getElementById('view-inicio');
+        if (target) observer.observe(target, { attributes: true, attributeFilter: ['class'] });
+
+        window.addEventListener('resize', () => {
+            resize();
+            particles.forEach(p => {
+                const angle = Math.random() * Math.PI * 2;
+                const dist  = RADIUS * (0.50 + Math.random() * 0.65);
+                p.x = CX + Math.cos(angle) * dist;
+                p.y = CY + Math.sin(angle) * dist;
+            });
+        });
+
+        /* ─── INICIO ─── */
+        resize();
+        init();
+        buildFrameParticles();
+        raf = requestAnimationFrame(draw);
+
+    })();
+    </script>
+
+</body>
+</html>
